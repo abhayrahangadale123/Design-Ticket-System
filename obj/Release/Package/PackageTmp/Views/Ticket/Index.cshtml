@@ -1,0 +1,173 @@
+﻿@using DesignTicketing_system.CustomHelper;
+@model IEnumerable<DesignTicketing_system.Models.ticket.TicketlDataModel>
+@{
+    ViewBag.Title = "Tickets";
+    ViewBag.MainMenu = "Deals";
+}
+<!--<div id="content" style="overflow-y: auto; overflow-x: hidden">-->
+
+<div class="col-md-12 p-0">
+    <ul class="nav">
+        <li class="nav-item"> <a class="nav-link text-dark" href="javascript:void(0);"><strong>Statistics</strong></a> </li>
+        <li class="nav-item"> <a class="nav-link" href="/Ticket/detail#info">Ticket</a> </li>
+    </ul>
+    <hr class="m-0">
+</div>
+
+
+
+<article class="col-md-12">
+    <div class="pt-3 top-action-buttons">
+
+
+        <div class="btn-group" style="margin-top: -9px; height: 34px;">
+            <button type="button" class="btn btn-primary dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="display:none">Column View</button>
+          @*  <button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <span class="sr-only" style="display:none">Toggle Dropdown</span> </button>*@
+            <div class="dropdown-menu" id="column-drop-down-menu">
+                <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="all" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains("all") ? "checked" : "" : "") /> Select All</label>
+                @*          <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="Deal Added Date" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains("Deal Added Date") ? "checked" : "" : "") /> Deal Added Date</label>*@
+                @*                <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="Client Name" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains("Client Name") ? "checked" : "" : "") /> Client Name</label>*@
+                @* <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="Client POC" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains("Client POC") ? "checked" : "" : "") /> Client POC</label>
+                    <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="Deal Action" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains("Deal Action") ? "checked" : "" : "") /> Deal Action</label>*@
+                @*                <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="Created By" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains("Created By") ? "checked" : "" : "") /> Created By</label>*@
+                @foreach (var item in ViewBag.DealColumnView)
+                {
+                    <label class="dropdown-item"><input type="checkbox" class="dealColumnView" value="@item.label" @(ViewBag.selectedColumns != null ? ViewBag.selectedColumns.Contains(item.label) ? "checked" : "" : "") /> @item.label</label>
+                }
+            </div>
+        </div>
+        @if (UserManager.User.RoleID ==1026)
+        {
+            <a href="/Ticket/detail#info" class="btn btn-secondary float-right ml-1">+</a>
+        }
+
+        &nbsp;
+    </div>
+    <input type="text" id="tableSearch" class="table-search" placeholder="Search..." />
+    <div id="dealsContent">
+        @Html.Partial("~/Views/Ticket/_SearchDeals.cshtml", Model)
+    </div>
+</article>
+<script>
+
+    function tableFormat() {
+        var table = $('#dtDealTable').DataTable({
+
+            scrollY: '50vh',  // Specifies the height of the vertical scroll area
+            scrollX: true,    // Enables horizontal scrolling
+            scrollCollapse: true,  // Collapses the scrollbar when not needed
+            paging: true,          // Enables pagination
+            lengthChange: true,    // Allows changing the number of rows displayed
+            searching: true,       // Enables search functionality
+            ordering: true,        // Enables column-based ordering
+            info: true,            // Shows table information
+
+
+        });
+        $('.dataTables_length').addClass('bs-select');
+        $('#tableSearch').on('keyup', function () {
+            table.search(this.value).draw();
+        })
+    }
+
+
+    function loadView() {
+        var DealActionID = $("#dealActionFilter").val();
+
+        var data = {
+            "DealActionID": DealActionID
+        };
+
+        $.ajax({
+            url: "/Ticket/_SearchDeals",
+            type: "post",
+            data: data,
+            dataType: "html",
+            success: function (result) {
+                $("#dealsContent").html(result);
+                tableFormat();
+                dateLocalFormat();
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+            }
+
+        });
+    }
+
+
+    function dateLocalFormat() {
+
+        $('.added_date').each(function () {
+            var date = new Date($(this).text().trim() + " UTC").toLocaleString();
+            $(this).text(date);
+        })
+
+    }
+
+    $(document).ready(function () {
+
+        tableFormat();
+        dateLocalFormat();
+
+        document.getElementById("column-drop-down-menu").addEventListener('click', function (event) {
+
+            event.stopPropagation();
+        });
+
+        $('body').on('change', '#dealActionFilter', function () {
+
+
+            loadView();
+
+        })
+
+
+        $("body").on("change", ".dealColumnView", function () {
+
+            if ($(this).val() == "all" && $(this).is(":checked")) {
+                $(".dealColumnView").prop("checked", true);
+            }
+            else if ($(this).val() == "all") {
+                $(".dealColumnView").prop("checked", false);
+            }
+
+            var selectedColumns = [];
+
+            $(".dealColumnView:checked").each(function () {
+                selectedColumns.push($(this).val());
+            })
+            console.log(selectedColumns);
+
+
+
+            //$.ajax({
+            //    url: "/Ticket/SaveColumns",
+            //    type: "post",
+            //    dataType: "json",
+            //    data: { "selectedColumns": selectedColumns },
+            //    success: function (result) {
+            //        if (result["Status"] == true) {
+            //            loadView();
+
+            //        }
+            //        else {
+            //            toastr["error"](result["Message"]);
+            //        }
+            //    },
+            //    error: function (xhr) {
+            //        if (xhr.status === 401) {
+            //            window.location.reload();
+            //            return;
+            //        }
+            //        $("#loader").hide();
+            //    }
+
+            //});
+        })
+
+    })
+</script>

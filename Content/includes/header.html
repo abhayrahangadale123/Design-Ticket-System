@@ -1,0 +1,37 @@
+<button
+  type="button"
+  id="sidebarCollapse"
+  class="btn"
+  onclick="document.getElementById('sidebar').classList.toggle('active')"
+>
+  <img src="assets/images/Drawer.svg" alt="" />
+  <span class="sr-only">Toggle Menu</span>
+</button>
+<h4 class="m-0">Welcome Back,CMO</h4>
+
+<button
+  class="btn text-dark border-dark d-inline-block d-lg-none ml-auto"
+  type="button"
+  data-toggle="collapse"
+  data-target="#navbarSupportedContent"
+  aria-controls="navbarSupportedContent"
+  aria-expanded="false"
+  aria-label="Toggle navigation"
+>
+  <i class="fa fa-bars" aria-hidden="true"></i>
+</button>
+
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+  <ul class="nav navbar-nav ml-auto align-items-center headerUL">
+    <li class="mx-5">
+      <img src="assets/images/notification.svg" alt="">
+    </li>
+    <li class="nav-item">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search for anything...."
+      />
+    </li>
+  </ul>
+</div>

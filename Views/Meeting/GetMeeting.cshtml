@@ -1,0 +1,67 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "GetMeeting";
+}
+
+@model List<DesignTicketing_system.Models.Meeting.MeetingModel>
+
+@if (Model != null && Model.Any())
+{
+    <table border="1" style="border-collapse: collapse; width: 100%;">
+        <thead>
+            <tr>
+                @*<th>MeetingId</th>*@
+                <th>RequesterName</th>
+                <th>Meeting mode</th>
+                <th>Meeting Url</th>
+                <th>MeetingTitle</th>
+                <th>MeetingPurpose</th>
+                @*<th>ClientName</th>*@
+                <th>MeetingDateTime</th>
+                <th>Location</th>
+                @*<th>TicketId</th>*@
+                <th>Action</th> <!-- Delete Button Column -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var meeting in Model)
+            {
+
+                    var isPastOrToday = meeting.MeetingDateTime.Date <= DateTime.Now.Date;
+
+                <tr>
+                    @*<td>@meeting.MeetingId</td>*@
+                    <td>@meeting.RequesterName</td>
+                    <td>@meeting.MeetingMode</td>
+                    <td>@meeting.MeetingUrl</td>
+                    <td>@meeting.MeetingTitle</td>
+                    <td>@meeting.MeetingPurpose</td>
+                    @*<td>@meeting.ClientName</td>*@
+                    <td>@meeting.MeetingDateTime</td>
+                    <td>@(string.IsNullOrEmpty(meeting.MeetingLocation) ? "NULL" : meeting.MeetingLocation)</td>
+                    @*<td>@meeting.TicketId</td>*@
+                    <td>
+                        @if (!isPastOrToday)
+                        {
+                            <form action="/Meeting/DeleteMeeting" method="post" onsubmit="return confirm('Are you sure?');">
+                                <input type="hidden" name="meetingId" value="@meeting.MeetingId" />
+                                <input type="hidden" name="requesterId" value="@meeting.TicketId" />
+                                <button type="submit" style="background-color: red; color: white; border: none; padding: 5px 10px; cursor: pointer;">
+                                    Cencel
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span style="color: gray;">Completed</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No meeting data found for the given Ticket ID.</p>
+}

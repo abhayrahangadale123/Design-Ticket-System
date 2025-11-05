@@ -1,0 +1,217 @@
+﻿
+<div id="dloading" class="loadercs" style="display:none">
+    <img style="margin:0 auto;" width="30%" src="~/Includes/img/loading.gif" />
+    <div class="Commonoverlay"></div>
+</div>
+<table id="dtDealTable" class="table table-sm small" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th scope="col"><input type="checkbox"></th>
+            <th scope="col">Ticket Id</th>
+            <th scope="col">Created By</th>
+            <th scope="col">Request Name</th>
+
+
+
+            @if (ViewBag.selectedColumns != null)
+            {
+                foreach (var column in ViewBag.selectedColumns)
+                {
+
+                    <th class="th-sm">@column</th>
+
+                }
+            }
+        <th scope="col">show</th>
+        <th scope="col">JOB CATEGORY</th>
+        <th scope="col">REQUEST DATE</th>
+        <th scope="col">TIME</th>
+        <th scope="col">DESIGNER NAME</th>
+        <th scope="col">STATUS</th>
+        <th scope="col">COMMENT MARKETING</th>
+        <th scope="col">COMMENTS DESIGNER</th>
+
+        <th scope="col">LEVEL 1	</th>
+        <th scope="col">LEVEL 2</th>
+        <th scope="col">LEVEL 3</th>
+        <th scope="col">LEVEL 4</th>
+        <th scope="col">Approval</th>
+        <th scope="col">End Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <th scope="row"><input type="checkbox" class="dealCheckbox" value="@item.Requestid"></th>
+                @*<td><a href="/Ticket/@item.Requestid/detail#info">@item.Requestid</a></td>*@
+                @*<td><a href="/Ticket/detail?deal_id=@item.Requestid">@item.Requestid</a></td>*@
+                <th><a href="@Url.Action("Detail", "Ticket", new { deal_id = item.Requestid })#info">
+                    @item.Requestid
+                </a></th>
+
+                <td>@item.createdby</td>
+                <td>@item.RequesterName</td>
+
+
+
+
+                @if (ViewBag.selectedColumns != null)
+                {
+
+
+                    foreach (var column in ViewBag.selectedColumns)
+                    {
+
+                        if (column == "RequestTime")
+                        {
+                            <td class="added_date">@item.RequestTime</td>
+                        }
+                        else if (column == "Requester Name")
+                        {
+                            <td>@item.ClientName</td>
+                        }
+
+                        else if (column == "Created By")
+                        {
+                            <td>@item.UserName</td>
+                        }
+
+
+                    }
+                }
+                <td>@item.SubCategoryName</td>
+                <td>@item.SubCategoryName</td>
+                <td>@item.requestdate</td>
+                <td>@item.RequestTime</td>
+                <td>@item.Designer_name</td>
+                <td>@item.ticketstatus</td>
+
+                <td></td>
+                <td></td>
+                <td>@item.level1</td>
+                <td>@item.level2</td>
+                <td>@item.level3</td>
+                <td></td>
+
+
+                <td>@item.NoOfCorrection</td>
+
+                <td>@item.job_end_date</td>
+                @* <td>
+            <label id="dealID" data-dealid="@item.DealID" style="display: none;"></label>
+            <select class="form-control customSelect" id="Approvalaction">
+                <option value="">Action</option>
+                <option value="9">Approved</option>
+                <option value="10">Rejected</option>
+            </select>
+
+            <div id="remarkModal" style="display: none; width: 25%; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); border: 1px solid #ccc; padding: 20px; background-color: white; z-index:1000">
+                <h4>Enter Remark</h4>
+                <textarea id="remarkText" class="form-control" rows="4" placeholder="Enter your remark here"></textarea>
+                <br>
+                <button id="submitRemark" class="btn btn-primary">Submit</button>
+                <button id="closeModal" class="btn btn-secondary">Close</button>
+            </div>
+        </td>*@
+                @* <td>
+            <select class="form-control customSelect" id="Action">
+                <option value="">Select</option>
+                <option value="Billing">Approved</option>
+                <option value="customer_support">Reject</option>
+                <option value="Project">Clone</option>
+                <option value="Product">Re-assign</option>
+                <option value="Product">Reply</option>
+            </select>
+        </td>*@
+            </tr>
+        }
+
+    </tbody>
+</table>
+@* </div>*@
+<script>
+    //$(document).ready(function () {
+    //    $('#dtDealTable').DataTable({
+    //        scrollY: '50vh',   // Vertical scroll area height
+    //        scrollX: true,     // Enable horizontal scrolling
+    //        scrollCollapse: true, // Collapses scrollbar when not needed
+    //        paging: true,          // Enables pagination
+    //        lengthChange: true,    // Allows changing rows per page
+    //        searching: true,       // Enables search functionality
+    //        ordering: true,        // Enables column-based ordering
+    //        info: true,            // Shows table info (e.g., "Showing 1 to 10 of 50 entries")
+    //    });
+    //});
+
+    $(document).on('change', '#Approvalaction', function () {
+        var selectedValue = $(this).val();
+        if (selectedValue === "9" || selectedValue === "10") {
+            $('#remarkModal').show();
+        }
+    });
+    $('#closeModal').click(function () {
+        $('#remarkModal').hide();
+    });
+
+
+    $(document).ready(function () {
+
+        $('#submitRemark').click(function () {
+            debugger;
+            var dealID = $('#dealID').data("dealid");
+            var remark = $('#remarkText').val();
+            // var isApproved = ($('#Approvalaction').val() === "Approved") ? 9 : 10;
+            var isApproved = $('#Approvalaction').val();
+
+            if (!remark) {
+                alert('Remark is required');
+                return;
+            }
+
+            /* var selectedRows = [];
+             $('#dtDealTable tbody input[type="checkbox"]:checked').each(function () {
+                 var dealID = $(this).val();
+                 selectedRows.push(parseInt(dealID, 10)); // Convert to integer
+             });
+
+             // Check if at least one row is selected
+             if (selectedRows.length === 0) {
+                 alert('Please select at least one row.');
+                 return;
+             }*/
+            $("#dloading").show();
+            $.ajax({
+                url: '/Ticket/UpdateApproval',
+                type: 'POST',
+                contentType: 'application/json', // Ensure JSON data is sent
+                data: JSON.stringify({
+                    action: $('#Approvalaction').val(),
+                    Remark: remark,
+                    DealID: dealID,
+                    status: isApproved
+                }),
+                success: function (result) {
+                    if (result["Status"] == true) {
+                        toastr.options.timeOut = 5000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["success"](result["Message"]);
+                    } else {
+                        toastr.options.timeOut = 10000;
+                        toastr.options.extendedTimeOut = 10000;
+                        toastr["error"](result["Message"]);
+                    }
+                    $("#dloading").hide();
+                    $('#remarkModal').hide();
+                    window.location.reload();
+                },
+                error: function (error) {
+                    alert('Error saving remark');
+                }
+            });
+        });
+    });
+
+</script>

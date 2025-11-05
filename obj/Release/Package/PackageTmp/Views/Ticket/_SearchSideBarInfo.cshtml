@@ -1,0 +1,41 @@
+﻿@model DesignTicketing_system.Models.ticket.TicketlDataModel
+
+<div class="list-group-item list-group-item-action">
+    <div class="media" style="display: block; text-align: center;">
+        <img src="~/Includes/img/logo.png" class="mr-3" alt="..." width="100">
+        <center>
+            <h6> Ticket Id -@Model.Requestid</h6>
+        </center>
+        <center>
+            <h6>@Model.RequesterName</h6>
+        </center>
+
+    </div>
+
+    @* <h6 class="font-weight-bold"><i class="fa fa-user"></i> &nbsp;&nbsp; <span class="small">@Model.DealID</span></h6>*@
+
+</div>
+
+
+@*<div class="list-group-item list-group-item-action">
+        <h6 class="font-weight-bold">Client POC Name : <span class="small">@Model.ClientPOCName</span></h6>
+    </div>*@
+
+<div class="list-group-item list-group-item-action">
+    <h6 class="font-weight-bold">Email :@DesignTicketing_system.CustomHelper.UserManager.User.EmailID <span class="small"></span></h6>
+</div>
+
+@*<div class="list-group-item list-group-item-action">
+        <h6 class="font-weight-bold">Deal Action</h6>
+
+        <select class="form-control" id="dealAction" @(Model.DealActionID != null ? "" : "disabled")>
+            <option value="">Deal Action</option>
+            @foreach (var item in ViewBag.DealAction)
+            {
+                <option value="@item.ID" @(Model.DealActionID == item.ID ? "selected" : "")>@item.Name</option>
+            }
+        </select>
+
+    </div>*@
+
+

@@ -1,0 +1,11 @@
+﻿@foreach (var item in Model)
+{
+    <hr>
+    <div class="row">
+        <div class="col-md-12">
+            <label for="">Created @(!string.IsNullOrEmpty(item.UserName) ? "by " + item.UserName : "") on @item.CreatedDate </label>
+            <span class="pull-right"><a href="javascript:void(0);" title="Edit" class="editNote" data-noteid="@item.NoteID"><i class="fa fa-edit"></i></a> <a href="javascript:void(0);" title="Delete" class="deleteNote" data-noteid="@item.NoteID"><i class="fa fa-trash"></i></a></span>
+            <input type="text" class="form-control noteText" placeholder="Message" value="@item.Comment" data-noteid="@item.NoteID">
+        </div>
+    </div>
+}

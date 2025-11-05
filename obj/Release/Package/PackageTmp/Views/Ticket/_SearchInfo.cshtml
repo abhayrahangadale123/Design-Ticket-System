@@ -1,0 +1,681 @@
+﻿
+@using DesignTicketing_system.CustomHelper;
+@model DesignTicketing_system.Models.ticket.TicketlDataModel
+
+
+@{
+    var userRole = DesignTicketing_system.CustomHelper.UserManager.User.RoleID;
+ 
+
+
+
+}
+<style>
+    .loadercs {
+        width: 280px;
+        line-height: 24px;
+        position: fixed;
+        z-index: 10;
+        padding-bottom: 18px;
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: 30px;
+        border-radius: 5px;
+        left: 50%;
+        top: 50%;
+        margin: -80px 0 0 -130px;
+        text-align: center;
+    }
+
+        .loadercs img {
+            margin: 0 auto;
+            width: 90%;
+        }
+</style>
+<form id="dealForm">
+
+    <div id="dloading" class="loadercs" style="display:none">
+        <img style="margin:0 auto;" src="~/Includes/img/loading.gif" />
+        <div class="Commonoverlay"></div>
+    </div>
+    <div class="row">
+        <!-- <div class="col-md-6">
+    <label for="">Status <span class="text-danger">*</span></label>
+    <select class="form-control customSelect" id="status" disabled>-->
+        <!--<option value="">Status</option>-->
+        @*  @foreach (var item in ViewBag.status)
+            {
+                if (item.Id == Model.status)
+                {
+                    //<option value="@item.Id" @(Model.status == item.Id ? "selected" : "")>@item.TicketStatus</option>
+                    <option value="@item.Id" selected>@item.TicketStatus</option>
+                }
+                else
+                {
+                    <option value="@item.Id">@item.TicketStatus</option>
+                }
+            }
+        </select>*@
+        <label class="has-error"></label>
+
+
+        <div class="col-md-6">
+            <div class="form-group">
+
+                <label>Requester Name<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="ReqName" placeholder="Contact" value=@UserManager.User.UserName readonly>
+                <label class="has-error"></label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Request Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" id="ReqDate" value="@DateTime.Now.ToString("yyyy-MM-dd")" readonly>
+                <label class="has-error"></label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Request Time</label>
+                <input type="time" class="form-control" id="reqtime" placeholder="reqtime" value="@DateTime.Now.ToString("HH:mm")" readonly>
+
+                <label class="has-error"></label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Department <span class="text-danger">*</span></label>
+                <select class="form-control customSelect" id="divison" @(userRole == 1026 && Model.Requestid == 0 ? "" : "disabled")>
+                    <option>Select Division</option>
+                    <option value="Exhibition">Exhibition</option>
+                    <option value="Conference">Conference</option>
+                    <option value="Award">Awards</option>
+                    <option value="Trainings">Trainings</option>
+                    <option value="MD desk">MD desk</option>
+                    <option value="HR Initiative">HR Initiative </option>
+                    <option value="ADMIN Initiative">ADMIN Initiative</option>
+
+                </select>
+                <label class="has-error"></label>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Project <span class="text-danger">*</span></label>
+                <select class="form-control customSelect" id="project" @(userRole == 1026 && Model.Requestid == 0 ? "" : "disabled")>
+                    @* <option value="">Select Projects</option>
+                    <option value="billing">billing</option>
+                    <option value="Expo list">Expo list</option>
+                    <option value="Confi list">Confi list</option>
+
+                    <option value="Awards list">Awards list</option>
+                    <option value="Training list">Training list</option>*@
+                    <!--<option value="">Status</option>-->
+                    @foreach (var item in ViewBag.project)
+                    {
+                        if (item.id == Model.projectid)
+                        {
+                            //<option value="@item.Id" @(Model.status == item.Id ? "selected" : "")>@item.TicketStatus</option>
+                            <option value="@item.id" selected>@item.project_name</option>
+                        }
+                        else
+                        {
+                            <option value="@item.id">@item.project_name</option>
+                        }
+                    }
+
+
+
+                </select>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Job Category <span class="text-danger">*</span></label>
+                <select class="form-control" id="jobCategory" onchange="handleCategoryChange()" @(userRole == 1026 && Model.Requestid == 0 ? "" : "disabled")>
+                    <option value="">Select Category</option>
+                    <option value="1" @(Model.JobCategory == "1" ? "selected" : "")>Collaterals</option>
+                    <option value="2" @(Model.JobCategory == "2" ? "selected" : "")>Onsite Branding</option>
+                    <option value="3" @(Model.JobCategory == "3" ? "selected" : "")>Social Media</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="col-md-6" id="subcategoryContainer" style="display:none">
+            <div class="form-group">
+                <label>Subcategory <span class="text-danger">*</span></label>
+                <select class="form-control" id="subcategory" @(userRole == 1026 && Model.Requestid == 0 ? "" : "disabled")>
+                    @*@(userRole == 1026 ? "" : "disabled")*@
+                    <option value="">Select Subcategory</option>
+                </select>
+            </div>
+        </div>
+
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label for="">Quantity<span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="quantity" placeholder="Enter Quantity" @(userRole == 1026 && Model.Requestid == 0 ? "" : "disabled")>
+            </div>
+        </div>
+        @*@if (userRole == 1024 || userRole == 1025)
+        {
+            <div class="form-group col-md-6">
+                <label for="designerName">Designer Name</label>
+                <select class="form-control" id="teamdesigner" @(userRole == 1024 ? "" : "disabled")>
+                    @foreach (var item in ViewBag.designer)
+                    {
+                        if (item.Designer_name == Model.Designer_name)
+                        {
+                            //<option value="@item.Id" @(Model.status == item.Id ? "selected" : "")>@item.TicketStatus</option>
+                            <option value="@item.Designer_name" selected>@item.Designer_name</option>
+
+                        }
+                        else
+                        {
+                            <option value="@item.Designer_name">@item.Designer_name</option>
+
+                        }
+                    }
+                </select>
+
+
+            </div>
+        }*@
+
+
+        @if (userRole == 1024 || userRole == 1025)
+        {
+            <div class="form-group col-md-6">
+                <label for="designerName">Designer Name</label>
+                <select class="form-control" id="teamdesigner" @(userRole == 1024 ? "" : "disabled")>
+                    @foreach (var item in ViewBag.designer)
+                    {
+                        <option value="@item.Designer_name"
+                                data-email="@item.Designer_email"
+                                @(item.Designer_name == Model.Designer_name ? "selected" : "")>
+                            @item.Designer_name
+                        </option>
+                    }
+                </select>
+
+                <!-- Only ONE hidden input here -->
+                <input type="hidden" id="teamdesignerEmail" name="Designer_Email" value="@Model.Designer_Email" />
+            </div>
+        }
+
+
+
+
+
+        <div class="form-group col-md-6">
+            <label for="endDate">No of correction</label>
+            <input type="text" class="form-control" id="nocorrection" placeholder="Auto Level 0" @(userRole == 1025 || userRole == 1027 ? "" : "disabled") readonly>
+        </div>
+        @if (userRole == 1024 && Model.Requestid > 0 && Model.status == 19)
+        {
+            <div class="form-group col-md-6">
+                <div class="row">
+                    @* <div class="col-md-6">
+                        <label for="designerName">Lock Ticket</label>
+                        <a class="btn btn-primary" href="">Exceed Level of Carrection </a>
+                    </div>*@
+                    <div class="col-md-4">
+                        <label for="designerName">Unlock Ticket</label>
+                        <a class="btn btn-primary" href="">Release </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (userRole == 1024 || userRole == 1025)
+        {
+            <div class="form-group col-md-6">
+                <label for="jobStartDate">Job Start Date/Time</label>
+                <input type="datetime-local" class="form-control" id="jobStartDate" @(userRole == 1024 ? "" : "disabled" )>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="jobEndDate">Job End Date/Time</label>
+                <input type="datetime-local" class="form-control" id="jobEndDate" @(userRole == 1024 ? "" : "disabled" )>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="jobdead"> Delivery Deadline Date</label>
+                <input type="datetime-local" class="form-control" id="jobdead" @(userRole == 1024 ? "" : "disabled" )>
+            </div>
+            if (userRole == 1025)
+            {
+                <div class="form-group col-md-6">
+                    <label for="correctdate"> Dates of completion</label>
+                    <input type="datetime-local" class="form-control" id="correctdate">
+                </div>
+            }
+        }
+        <div class="form-group col-md-6">
+            <label for="">Status<span class="text-danger">*</span></label>
+            <select class="form-control customSelect" id="status" disabled>
+
+                <!--<option value="">Status</option>-->
+                @foreach (var item in ViewBag.status)
+                {
+                    if (item.Id == Model.status)
+                    {
+                        //<option value="@item.Id" @(Model.status == item.Id ? "selected" : "")>@item.TicketStatus</option>
+                        <option value="@item.Id" selected>@item.TicketStatus</option>
+                    }
+                    else
+                    {
+                        <option value="@item.Id">@item.TicketStatus</option>
+                    }
+                }
+            </select>
+        </div>
+
+
+        <div class="form-row">
+
+            <div class="form-group col-md-12" style="@(userRole != 1026 ? "pointer-events: none; opacity: 0.5;" : "")">
+                <div id="txtEditor"
+                     contenteditable="@(userRole == 1026 ? "true" : "false")"
+                     style="color: black;">
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <hr />
+
+
+    <div id="remarkModal" style="display: none; width: 25%; position: fixed; top:20%; left: 50%; transform: translate(-50%, -50%); border: 1px solid #ccc; padding: 20px; background-color: white; z-index:1000">
+        <h4>Enter comment</h4>
+        <textarea id="remarkText" class="form-control" rows="4" placeholder="Enter your remark here"></textarea>
+        <br>
+        <button id="submitRemark" class="btn btn-primary">Submit</button>
+        <button id="closeModal" class="btn btn-secondary">Close</button>
+        <label id="dealID" data-dealid="@Model.Requestid" style="display: none;"></label>
+        <input type="hidden" id="Approvalaction">
+    </div>
+    <div class="row">
+        <div class="col-md-12 mt-5">
+
+            @if (Model.Requestid == 0)
+            {
+                <a href="javascript:void(0)" class="btn btn-primary" id="saveDeal" data-val="1">Save <span class="spinner"></span></a>
+            }
+
+
+
+            else
+            {
+                if (Model.status != 12 && userRole != 1025 && userRole != 1027 && userRole != 1024)  //1024 add
+                {
+                    <a href="javascript:void(0)" class="btn btn-primary" id="updateDeal" data-val="3">Update<span class="spinner"></span></a>
+                }
+                if (userRole == 1027)
+                {
+                    <a href="javascript:void(0)" class="btn btn-primary" id="Approvebtn" data-val="4">Approve<span class="spinner"></span></a>
+                    <a href="javascript:void(0)" class="btn bg-danger" style="color:white" id="RejectBTN" data-val="5">Reject<span class="spinner"></span></a>
+                    <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3">cancel <span class="spinner"></span></a>
+                }
+
+                // Abhay DH for
+                if (userRole == 1024 && Model.status != 12)
+                {
+
+
+
+                    //if (userRole == 1024 && (Model.status == 1 || Model.status == 5))
+                    //{
+                    <a href="javascript:void(0)" class="btn btn-primary" id="updateDeal" data-val="3">Update<span class="spinner"></span></a>
+                        if (Model.status == 1)
+                        {
+
+                      <a href="javascript:void(0)" class="btn bg-danger" style="color:white" id="RejectBTN" data-val="5">Reject<span class="spinner"></span></a>
+                    }
+
+                    //}
+                }
+
+                //old  : 1026 and 1025 both for show close btn-->
+        @*if ((userRole == 1026 || userRole == 1025) && Model.status != 12)
+    {
+        <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3"> submit <span class="spinner"></span></a>
+
+    }*@
+
+        // seprate btn name MBP abd Designer for
+        if (userRole == 1026 && Model.status != 12)
+        {
+            <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3">Accept <span class="spinner"></span></a>
+
+        }
+
+        if (userRole == 1025 && Model.status != 12)
+        {
+            <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3"> submit <span class="spinner"></span></a>
+
+        }
+
+        <!--<a href="javascript:void(0)" class="btn btn-primary" id="saveDealNew" data-val="2">Save and New <span class="spinner"></span></a>-->
+
+    }
+
+
+
+
+
+
+
+
+            <!--else
+    {
+        if (Model.status != 12 && userRole != 1025 && userRole != 1027 && userRole != 1024)
+        {
+            <a href="javascript:void(0)" class="btn btn-primary" id="updateDeal" data-val="3">Update<span class="spinner"></span></a>
+        }-->
+            @*if (userRole == 1026 && Model.status != 12 && Model.status != 19 && Model.status != 20 && Model.status != 21)
+        {
+            <a href="javascript:void(0)" class="btn btn-primary" id="updateDeal" data-val="3">Update<span class="spinner"></span></a>
+        }*@
+
+            <!--if (userRole == 1027)
+    {
+    <a href="javascript:void(0)" class="btn btn-primary" id="Approvebtn" data-val="4">Approve<span class="spinner"></span></a>
+    <a href="javascript:void(0)" class="btn bg-danger" style="color:white" id="RejectBTN" data-val="5">Reject<span class="spinner"></span></a>
+    <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3">cancel <span class="spinner"></span></a>
+    }
+
+    //old-->
+            @*if (userRole == 1024)
+        {
+            <a href="javascript:void(0)" class="btn bg-danger" style="color:white" id="RejectBTN" data-val="5">Reject<span class="spinner"></span></a>
+        }*@
+
+
+            <!--// Abhay
+    if (userRole == 1024 && (Model.status == 1 || Model.status == 5))
+    {
+    <a href="javascript:void(0)" class="btn btn-primary" id="updateDeal" data-val="3">Update<span class="spinner"></span></a>
+
+    <a href="javascript:void(0)" class="btn bg-danger" style="color:white" id="RejectBTN" data-val="5">Reject<span class="spinner"></span></a>
+
+    }
+    //old  : 1026 and 1025 both for show close btn-->
+            @*if ((userRole == 1026 || userRole == 1025) && Model.status != 12)
+        {
+            <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3"> submit <span class="spinner"></span></a>
+
+        }*@
+            <!--// new   1026 and 1025 both for btn name be diffrent show separate
+    if (userRole == 1025 && Model.status != 12)
+    {
+    <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3"> submit <span class="spinner"></span></a>
+
+    }
+    // Abhay new
+    if (userRole == 1026 && Model.status != 12)
+    {
+    <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3"> Accept <span class="spinner"></span></a>
+
+    }
+
+    // Abhay-->
+            @*if ((userRole == 1026 || userRole == 1025) && Model.status != 12 && Model.status != 19 && Model.status != 20 && Model.status != 21)
+        {
+            <a href="javascript:void(0)" class="btn btn-primary" id="closeticket" data-val="3">Close <span class="spinner"></span></a>
+
+        }*@
+
+            <!--<a href="javascript:void(0)" class="btn btn-primary" id="saveDealNew" data-val="2">Save and New <span class="spinner"></span></a>-->
+            <!--}-->
+
+
+        </div>
+    </div>
+
+</form>
+
+<script>
+
+    $(document).ready(function () {
+        setTimeout(function () {
+            $("#txtEditor").html('<span style="font-weight: bold;">Hello</span>');
+        }, 1000);
+
+        debugger;
+      @* const requestID = @Model.Requestid;
+const subcategoryContainer = document.getElementById('subcategoryContainer');
+
+if (requestID > 0) {
+    subcategoryContainer.style.display = 'block'; // Show the subcategory container
+} else {
+    subcategoryContainer.style.display = 'none'; // Hide the subcategory container
+}*@
+
+        debugger;
+        $("#txtEditor").Editor();
+
+
+        getDealForm();
+        $('#Approvebtn').click(function () {
+            $('#Approvalaction').val("true");
+            $('#remarkModal').show();
+        });
+        $('#RejectBTN').click(function () {
+            $('#Approvalaction').val("false");
+            $('#remarkModal').show();
+        });
+
+        // Hide modal when Close button is clicked
+        $('#closeModal').click(function () {
+            $('#remarkModal').hide();
+        });
+        $('#submitRemark').click(function () {
+            debugger;
+            var dealID = $("#hdnDealID").val();
+          var userRole = '@userRole';
+         var remark = $('#remarkText').val();
+            // var isApproved = ($('#Approvalaction').val() === "Approved") ? 9 : 10;
+            var isApproved = $('#Approvalaction').val();
+
+          /*  if (!remark) {
+                alert('Remark is required');
+                return;
+            }*/
+
+            $("#dloading").show();
+            $.ajax({
+                url: '/Ticket/UpdateApproval',
+                type: 'POST',
+                contentType: 'application/json', // Ensure JSON data is sent
+                data: JSON.stringify({
+                    action: $('#Approvalaction').val(),
+                    Remark: remark,
+                    requestid: dealID,
+                    isApproved: isApproved,
+                    userRole: userRole
+                }),
+                success: function (result) {
+                    if (result["Status"] == true) {
+                        toastr.options.timeOut = 10000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["success"](result["Message"]);
+                        window.location.href = "/Ticket";
+                    } else {
+                        toastr.options.timeOut = 10000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["error"](result["Message"]);
+                    }
+                    $("#dloading").hide();
+                    $('#remarkModal').hide();
+                    //window.location.reload();
+                },
+                error: function (error) {
+                    alert('Error saving remark');
+                }
+            });
+        });
+
+        $('#closeticket').click(function () {
+            debugger;
+
+            //var dealID  @ViewBag.Requestid;
+            var userRole = '@userRole';
+            console.log(userRole,"aya ")
+            var dealID = $("#hdnDealID").val();
+            var correctdate = $('#correctdate').val() || "";
+            if (userRole == 1025) {
+                if (correctdate == "") {
+                    alert("Enter the correctdate date");
+                    return false;
+                }
+            }
+
+            var btn = $(this);
+           // var remark = $('#remarkText').val();
+            // var isApproved = ($('#Approvalaction').val() === "Approved") ? 9 : 10;
+            var isApproved = 12;
+
+            $("#dloading").show();
+            $.ajax({
+                url: '/Ticket/closeticket',
+                type: 'POST',
+                contentType: 'application/json', // Ensure JSON data is sent
+                data: JSON.stringify({
+                    action: $('#Approvalaction').val(),
+                    correctiondate: correctdate,
+                    Requestid: dealID,
+                    //status: isApproved
+                }),
+                success: function (result) {
+                    if (result["Status"] == true) {
+                        toastr.options.timeOut = 5000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["success"](result["Message"]);
+                        window.location.href = "/Ticket";
+                    } else {
+                        toastr.options.timeOut = 10000;
+                        toastr.options.extendedTimeOut = 10000;
+                        toastr["error"](result["Message"]);
+                    }
+                    $("#dloading").hide();
+                    $('#remarkModal').hide();
+                    //window.location.reload();
+                },
+                error: function (error) {
+                    alert('Error saving remark');
+                }
+            });
+        });
+
+        $('#submit').click(function () {
+            debugger;
+            var dealID = $('#dealID').data("dealid");
+            var sharedemail = $('#sharedemail').val();
+            var isshared = $('#dataSharedCheckbox').is(':checked');
+            var isApproved = 14;
+            var selectedEmailId = $(this).val();
+            var selectedColumns = [selectedEmailId];
+            $("#dloading").show();
+            $.ajax({
+                url: '/Ticket/specialrequest',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    action: $('#Approvalaction').val(),
+                    isshared: isshared,
+                    DealID: dealID,
+                    status: isApproved,
+                    sharedemail: sharedemail
+                }),
+                success: function (result) {
+                    if (result["Status"] == true) {
+                        toastr.options.timeOut = 5000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["success"](result["Message"]);
+                        window.location.href = "/Ticket";
+                    } else {
+                        toastr.options.timeOut = 10000;
+                        toastr.options.extendedTimeOut = 10000;
+                        toastr["error"](result["Message"]);
+                    }
+                    $("#dloading").hide();
+                    $('#remarkModal').hide();
+                    //window.location.reload();
+                },
+                error: function (error) {
+                    alert('Error saving remark');
+                }
+            });
+        });
+
+
+    })
+
+    function handleCategoryChange() {
+        debugger;
+        const jobCategory = document.getElementById('jobCategory').value;
+        const subcategoryContainer = document.getElementById('subcategoryContainer');
+
+        if (!jobCategory) {
+            // Hide subcategory dropdown if no category is selected
+            subcategoryContainer.style.display = 'none';
+            document.getElementById('subCategory').innerHTML = '<option value="">Select Subcategory</option>';
+        } else {
+            // Show subcategory dropdown and load subcategories
+            subcategoryContainer.style.display = 'block';
+            loadSubCategories(jobCategory,0);
+        }
+    }
+
+
+
+    function loadSubCategories(jobCategory, selected_categ) {
+        debugger;
+        console.log("sub: ", selected_categ);
+    const subCategorySelect = document.getElementById('subcategory');
+    subCategorySelect.innerHTML = '<option value="">Loading...</option>';
+
+    $.ajax({
+        url: '@Url.Action("GetSubCategories", "Ticket")',
+        type: 'GET',
+        contentType: 'application/json',
+        data: { categoryID: jobCategory },
+        success: function (data) {
+            subCategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+            if (data.success) {
+                if (data.data && data.data.length > 0) {
+                    // If there is a pre-selected subcategory from the model
+                    $.each(data.data, function (index, subCategory) {
+                        let option = document.createElement('option');
+                        option.value = subCategory.SubCategoryID;
+                        option.textContent = subCategory.SubCategoryName;
+
+                        // Check if this subcategory should be pre-selected
+                        if (subCategory.SubCategoryID == selected_categ) {
+                            option.selected = true;
+                        }
+
+                        subCategorySelect.appendChild(option);
+                    });
+                } else {
+                    subCategorySelect.innerHTML = '<option value="">No subcategories available</option>';
+                }
+            } else {
+                alert(data.message); // Display error message if there's no success
+                subCategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Error: ', error);
+            alert('An error occurred while loading subcategories.');
+            subCategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+        }
+    });
+}
+
+
+
+</script>
+
+
+

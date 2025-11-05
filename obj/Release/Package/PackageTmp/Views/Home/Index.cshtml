@@ -1,0 +1,14 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+    Layout = null;
+}
+
+<main>
+    @if (TempData["AlertMessage"] != null)
+    {
+        <script type="text/javascript">
+        alert('@TempData["AlertMessage"]');
+        </script>
+    }
+
+</main>

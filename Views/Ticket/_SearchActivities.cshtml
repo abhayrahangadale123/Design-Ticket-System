@@ -1,0 +1,169 @@
+﻿@using DesignTicketing_system.CustomHelper;
+@model DesignTicketing_system.Models.ticket.TicketlDataModel
+@{
+    ViewBag.Title = "_SearchActivities";
+    Layout = null;
+}
+
+
+
+
+<style>
+    .rating {
+        display: inline-block;
+        font-size: 1.4em;
+        line-height: 1;
+    }
+
+      
+    .rating-stars {
+/*        color: #6359e9;*/
+        color: #f5b301;
+        letter-spacing: 1px;
+    }
+</style>
+
+
+
+<h4>Ticket Rating for @Model.project_name</h4>
+
+@if (Model == null)
+{
+    <p>No data available.</p>
+}
+else
+{
+    @*<div id="content-container">*@
+<table class="table table-bordered">
+    <tr>
+        <th>Ticket ID</th>
+        <td>@Model.Requestid</td>
+    </tr>
+    @*<tr>
+            <th>Project Name</th>
+            <td>@Model.</td>
+        </tr>*@
+
+    
+
+    <tr>
+        <td>Marketing Team</td>
+        <td>@Model.RequesterName</td>
+    </tr>
+    <tr>
+        <td class="ticket-label">MBP Rating:</td>
+        <td>@Html.Raw(RenderStars(Model.MBPRating))</td>
+    </tr>
+    <td class="ticket-label">Design Head:</td>
+    <td>@Model.DesignHead</td>
+    <tr>
+        <td class="ticket-label">Design Head  Rating:</td>
+        <td>@Html.Raw(RenderStars(Model.DHRating))</td>
+    </tr>
+
+    <tr>
+        <td class="ticket-label">Designer:</td>
+        <td>@Model.Designer_name</td>
+    </tr>
+    <tr>
+        <td class="ticket-label">Designer Rating:</td>
+        <td>@Html.Raw(RenderStars(Model.DesignerRating))</td>
+    </tr>
+</table>
+
+    @functions {
+        public string RenderStars(int? rating)
+        {
+            if (rating == null) return "-";
+            var filledStars = new string('★', rating.Value);
+            var emptyStars = new string('☆', 5 - rating.Value);
+            return $"<span class='rating-stars'>{filledStars}{emptyStars}</span>";
+        }
+    }
+    @*</div>*@
+}
+
+@*<style>
+        .ticket-container {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .summary-header {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .ticket-table tr {
+                border-bottom: 1px solid #eee;
+            }
+
+            .ticket-table td {
+                padding: 8px 0;
+                vertical-align: top;
+            }
+
+        .ticket-label {
+            font-weight: 600;
+            color: #555;
+            white-space: nowrap;
+            width: 150px;
+        }
+
+        .rating-stars {
+            color: #FFD700;
+            letter-spacing: 1px;
+        }
+    </style>
+
+    <div class="ticket-container">
+        <div class="summary-header">Ticket Rating Summary</div>
+        <table class="ticket-table">
+            <tr>
+                <td class="ticket-label">Marketing Person:</td>
+                <td>@Model.MarketingPerson</td>
+            </tr>
+            <tr>
+                <td class="ticket-label">MBP Rating:</td>
+                <td>@Html.Raw(RenderStars(Model.MBPRating))</td>
+            </tr>
+            <tr>
+                <td class="ticket-label">Design Head:</td>
+                <td>@Model.DesignHead</td>
+            </tr>
+            <tr>
+                <td class="ticket-label">DH Rating:</td>
+                <td>@Html.Raw(RenderStars(Model.DHRating))</td>
+            </tr>
+            <tr>
+                <td class="ticket-label">Designer:</td>
+                <td>@Model.Designer</td>
+            </tr>
+            <tr>
+                <td class="ticket-label">Designer Rating:</td>
+                <td>@Html.Raw(RenderStars(Model.DesignerRating))</td>
+            </tr>
+        </table>
+    </div>
+
+    @functions {
+        public string RenderStars(int? rating)
+        {
+            if (rating == null) return "-";
+            var filledStars = new string('★', rating.Value);
+            var emptyStars = new string('☆', 5 - rating.Value);
+            return $"<span class='rating-stars'>{filledStars}{emptyStars}</span>";
+        }
+    }*@

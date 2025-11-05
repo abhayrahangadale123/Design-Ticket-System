@@ -1,0 +1,603 @@
+﻿@{
+    Layout = null;
+    ViewBag.Title = "AddMeeting";
+}
+
+@using DesignTicketing_system.Models.Meeting
+
+
+@*@model DesignTicketing_system.Models.ticket.TicketlDataModel*@
+
+@using DesignTicketing_system.CustomHelper;
+@model DesignTicketing_system.Models.ticket.TicketlDataModel
+@{ var userRole = DesignTicketing_system.CustomHelper.UserManager.User.RoleID; }
+
+
+@*@{var userRole = DesignTicketing_system.CustomHelper.UserManager.User.UserName; }
+
+    @{var userRoleID = DesignTicketing_system.CustomHelper.UserManager.User.UserID; }*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/Content/bootstrap.css" />
+    <style>
+        .loadercs {
+            width: 280px;
+            line-height: 24px;
+            position: fixed;
+            z-index: 10;
+            padding: 30px 20px 18px 20px;
+            border-radius: 5px;
+            left: 50%;
+            top: 50%;
+            margin: -80px 0 0 -130px;
+            text-align: center;
+        }
+
+            .loadercs img {
+                margin: 0 auto;
+                width: 90%;
+            }
+
+        .form-container {
+            margin: 20px;
+        }
+
+        .has-error {
+            color: red;
+            font-size: 0.9em;
+        }
+
+        .participant-row {
+            margin-bottom: 15px;
+        }
+
+        #formContainer .form-row {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container form-container">
+        <h3 class="text-center">Add Meeting</h3>
+        <form id="meetingForm">
+
+
+            @*<--- meting id*@
+            <input type="hidden" id="meetingId" value="@Model?.MeetingId" />
+
+            <!-- Loading indicator -->
+            <div id="dloading" class="loadercs" style="display:none">
+                <img src="~/Includes/img/loading.gif" />
+                <div class="Commonoverlay"></div>
+            </div>
+
+            <div class="row">
+                <!-- Requester Name -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Requester Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="ReqName" value=@UserManager.User.UserName readonly />
+                    </div>
+                </div>
+
+
+                <!-- Meeting Title -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Meeting Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="meetingTitle" />
+                        <span class="has-error"></span>
+                    </div>
+                </div>
+
+
+
+                <!-- Meeting Purpose -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Meeting Purpose <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="PurposeOfmeeting" />
+                        <span class="has-error"></span>
+                    </div>
+                </div>
+
+
+                <!-- Client Name -->
+                <!--
+                    
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Client Name <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="clientName" placeholder="Enter Client Name" />
+                        <span class="has-error"></span>
+                    </div>
+                </div>
+                -->
+
+                <!-- Meeting Date -->
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Meeting Date & Time <span class="text-danger">*</span></label>
+                        <input type="datetime-local" class="form-control" id="MeetingDateTime" />
+                        <span class="has-error"></span>
+                    </div>
+                </div>
+
+
+                <!-- project Name -->
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label>Project <span class="text-danger">*</span></label>
+                        <select class="form-control customSelect" id="project" disabled>
+
+                            @foreach (var item in ViewBag.projectList)
+                            {
+                                if (item.id == Model.projectid)
+                                {
+                                    //<option value="@item.Id" @(Model.status == item.Id ? "selected" : "")>@item.TicketStatus</option>
+                                    <option value="@item.id" selected>@item.project_name</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.id">@item.project_name</option>
+                                }
+                            }
+
+
+
+                        </select>
+
+                        <input type="hidden" id="projectid" name="projectid" value="@Model.projectid" />
+
+                    </div>
+
+
+                    <input type="hidden" id="TicketId" name="TicketId" value="@Model.Requestid" />
+
+
+
+
+                </div>
+
+                    
+                        <!-- Meeting Mode -->
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Meeting Mode <span class="text-danger">*</span></label>
+                                <select class="form-control" id="MeetingMode" required>
+                                    <option value="">Select Mode</option>
+                                    <option value="Online">Online</option>
+                                    <option value="Offline">Offline</option>
+                                </select>
+                                <span class="has-error"></span>
+                            </div>
+                        </div>
+                 
+
+                        <!-- Meeting URL (Visible for Online) -->
+                        <div class="col-md-6" id="meetingUrlSection" style="display:none;">
+                            <div class="form-group">
+                                <label>Meeting URL <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="MeetingUrl" placeholder="Enter Meeting URL" />
+                                <span class="has-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Meeting Platform (Visible for Online) -->
+                        <div class="col-md-6" id="meetingPlatformSection" style="display:none;">
+                            <div class="form-group">
+                                <label>Meeting Platform</label>
+                                <select class="form-control" id="MeetingPlatform">
+                                    <option value="">Select Platform</option>
+                                    <option value="teams">Microsoft Teams</option>
+                                    <option value="google_meet">Google Meet</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Meeting Location (Visible for Offline) -->
+                        <div class="col-md-6" id="meetingLocationSection" style="display:none;">
+                            <div class="form-group">
+                                <label>Meeting Location <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="MeetingLocation" placeholder="Enter Meeting Location" />
+                                <span class="has-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Participants (Visible for Online) -->
+                        <div class="col-md-12" id="participantSection" style="display:none;">
+                            <h4>Participants</h4>
+                            <div id="formContainer">
+                                <div class="form-row participant-row">
+                                    <div class="form-group col-md-4">
+                                        <label>Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" name="participantName[]" placeholder="Enter name" required>
+                                        <span class="has-error"></span>
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Email ID <span class="text-danger">*</span></label>
+                                        <input type="email" class="form-control" name="participantEmail[]" placeholder="Enter email" required>
+                                        <span class="has-error"></span>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>Phone Number <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" name="participantPhone[]" placeholder="Phone Number" required>
+                                        <span class="has-error"></span>
+                                    </div>
+                                    <div class="form-group col-md-1 mt-4">
+                                        <button type="button" class="btn btn-outline-primary mt-1 addRowBtn">+</button>
+                                        <button type="button" class="btn btn-outline-danger mt-1 removeRowBtn">-</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Agenda (Visible for Online) -->
+                        <div class="form-group col-md-12" id="pagenda" style="display:none;">
+                            <label for="agendaDisplay">Add Agenda</label>
+                            <div id="agendaDisplay" class="form-control"
+                                 style="height: auto; min-height: 150px; overflow-y: auto;"
+                                 contenteditable="true">
+                                <p>Dear <span id="Clientname">[Client's Name/Team]</span>,</p>
+                                <p>I hope this message finds you well.</p>
+                                <div id="agendaContent">
+                                    <p>
+                                        We would like to invite you to a team meeting to discuss
+                                        <span id="discussionTopic">[specific topic, e.g., project updates, milestones, next steps, etc.]</span>.
+                                        The purpose of this meeting is to
+                                        <span id="meetingPurpose">[briefly state the objective, e.g., review progress, gather inputs, align on deliverables, etc.]</span>.
+                                    </p>
+                                    <p><strong>Purpose:</strong></p>
+                                    <ul>
+                                        <li id="agendaItem1">[Agenda item 1]</li>
+                                        <li id="agendaItem2">[Agenda item 2]</li>
+                                        <li id="agendaItem3">[Agenda item 3]</li>
+                                    </ul>
+                                </div>
+                                <p><strong>Proposed Details:</strong></p>
+                                <ul>
+                                    <li>Date: <span id="startDateText">[Insert date]</span></li>
+                                    <li>Time: <span id="startTimeText">[Insert time]</span></li>
+                                    <li>Duration: <span id="durationText">[Estimated time, e.g., 30 minutes, 1 hour]</span></li>
+                                    <li>Platform: <span id="platformText">[Insert platform]</span></li>
+                                    <li>Meeting URL: <span id="meetingurl">[Insert URL]</span></li>
+                                </ul>
+                                <p>Please let us know if the proposed timing works for you or if there are any adjustments needed. Your inputs and presence will be invaluable to ensure the success of this discussion.</p>
+                                <p>Looking forward to your confirmation.</p>
+                                <p>Warm regards,</p>
+                                <p>
+                                    Pawas Goyal <br>
+                                    Director at Cylsys. <br>
+                                    Email: <a href="mailto:Abhay.Rahangadale@cylsys.com">Abhay.Rahangadale@cylsys.com</a> <br>
+                                    Mobile: <a href="tel:9967502429">6265672882</a> <br>
+                                    <a href="https://www.cylsys.com" target="_blank">https://www.cylsys.com</a>
+                                </p>
+
+
+                            </div>
+                        </div>
+
+                @*</div>*@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <div class="col-md-12 mt-3">
+
+                        @if (Model != null)
+                        {
+                            <button type="submit" class="btn btn-success" id="submitMeeting">Submit</button>
+                        }
+                        else
+                        {
+                            <button type="submit" class="btn btn-primary" id="updateMeeting">Update</button>
+                        }
+
+
+                    </div>
+
+                    <hr />
+
+
+</form>
+    </div>
+
+    <script src="~/Scripts/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Toggle fields based on Meeting Mode
+            $('#MeetingMode').on('change', function () {
+                const selectedMode = $(this).val();
+                $('#meetingUrlSection, #meetingPlatformSection, #participantSection, #pagenda').toggle(selectedMode === 'Online');
+                $('#meetingLocationSection').toggle(selectedMode === 'Offline');
+            });
+
+            // Calculate End Time
+            function calculateEndTime() {
+                const startTimeValue = new Date($('#MeetingDateTime').val());
+                const durationValue = parseInt($('#duration').val(), 10);
+
+                if (!isNaN(startTimeValue) && !isNaN(durationValue) && durationValue > 0) {
+                    const endTime = new Date(startTimeValue.getTime() + durationValue * 60000);
+                    const formattedEndTime = endTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+                    $('#endTimeDisplay').text(formattedEndTime);
+                    $('#durationText').text(`${durationValue} minute${durationValue > 1 ? 's' : ''}`);
+                } else {
+                    $('#endTimeDisplay').text('');
+                    $('#durationText').text('[Estimated time, e.g., 30 minutes, 1 hour]');
+                }
+            }
+            $('#MeetingDateTime, #duration').on('change input', calculateEndTime);
+
+            // Update agenda platform
+            $('#MeetingPlatform').on('change', function () {
+                const selectedPlatform = $(this).val();
+                const platformText = $('#platformText');
+                if (selectedPlatform === 'teams') {
+                    platformText.text('Microsoft Teams');
+                } else if (selectedPlatform === 'google_meet') {
+                    platformText.text('Google Meet');
+                } else if (selectedPlatform === 'other') {
+                    platformText.text('Other');
+                } else {
+                    platformText.text('[Insert platform]');
+                }
+            });
+
+            // Update agenda client name
+            $('#clientName').on('input', function () {
+                const clientNameValue = $(this).val().trim();
+                $('#Clientname').text(clientNameValue || '[Client\'s Name/Team]');
+            });
+
+            // Update agenda meeting URL
+            $('#MeetingUrl').on('input', function () {
+                const meetingUrlValue = $(this).val().trim();
+                const meetingUrlDisplay = $('#meetingurl');
+                const urlPattern = /^(https?:\/\/)?([\w.-]+)+(:\d+)?(\/[\w./#-]*)?$/i;
+                if (urlPattern.test(meetingUrlValue)) {
+                    meetingUrlDisplay.html(`<a href="${meetingUrlValue}" target="_blank">${meetingUrlValue}</a>`);
+                } else {
+                    meetingUrlDisplay.text('[Insert URL]');
+                }
+            });
+
+            // Update agenda date and time
+            $('#MeetingDateTime').on('change', function () {
+                const dateTimeValue = new Date($(this).val());
+                if (!isNaN(dateTimeValue)) {
+                    const formattedDate = dateTimeValue.toLocaleDateString('en-GB');
+                    const formattedTime = dateTimeValue.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: true });
+                    $('#startDateText').text(formattedDate || '[Insert date]');
+                    $('#startTimeText').text(formattedTime || '[Insert time]');
+                }
+            });
+
+            // Add participant row
+            $('#formContainer').on('click', '.addRowBtn', function () {
+                const newRow = $(this).closest('.form-row').clone();
+                newRow.find('input').val(''); // Clear input values in new row
+                newRow.find('.has-error').text(''); // Clear any existing errors
+                $('#formContainer').append(newRow);
+            });
+
+            // Remove participant row
+            $('#formContainer').on('click', '.removeRowBtn', function () {
+                const rows = $('#formContainer .form-row');
+                if (rows.length > 1) {
+                    $(this).closest('.form-row').remove();
+                } else {
+                    alert('At least one participant is required');
+                }
+            });
+
+            // Validate participant fields for duplicates
+            $('#formContainer').on('blur', 'input[name="participantName[]"], input[name="participantEmail[]"], input[name="participantPhone[]"]', function () {
+                const fieldValue = $(this).val().trim();
+                const fieldName = $(this).attr('name');
+                let isDuplicate = false;
+
+                $('#formContainer input[name="' + fieldName + '"]').each(function () {
+                    if ($(this).val() === fieldValue && this !== $(this)[0]) {
+                        isDuplicate = true;
+                    }
+                });
+
+                if (isDuplicate) {
+                    alert('This ' + fieldName.replace('[]', '') + ' is already entered. Please enter a unique value.');
+                    $(this).val('');
+                    $(this).next('.has-error').text('Duplicate value');
+                } else if (fieldValue) {
+                    $(this).next('.has-error').text('');
+                }
+            });
+
+            // Form submission
+            $('#submitMeeting').click(function (e) {
+                debugger
+                e.preventDefault();
+                if (!validateForm()) return;
+
+                const agendaDisplay = $('#agendaDisplay').html();
+                const agendaContent = $('#agendaContent').text().trim();
+                const formattedContent = agendaContent
+                    .split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line !== '')
+                    .join('\n');
+
+                var meetingData = {
+
+                    RequesterName: $('#ReqName').val(),
+                    MeetingTitle: $('#meetingTitle').val(),
+                    MeetingPurpose: $('#PurposeOfmeeting').val(),
+                    ClientName: $('#clientName').val(),
+                    MeetingDateTime: $('#MeetingDateTime').val(),
+                    Duration: $('#duration').val(),
+                    ProjectName: $('#ProjectName').val(),
+                    ProjectId: $('#projectid').val(),
+                    MeetingMode: $('#MeetingMode').val(),
+                    MeetingUrl: $('#MeetingUrl').val(),
+                    MeetingPlatform: $('#MeetingPlatform').val(),
+                    MeetingLocation: $('#MeetingLocation').val(),
+                    TicketId: $('#TicketId').val(),
+                    Participants: {
+                        Names: $('input[name="participantName[]"]').map(function () { return $(this).val(); }).get(),
+                        Emails: $('input[name="participantEmail[]"]').map(function () { return $(this).val(); }).get(),
+                        PhoneNumbers: $('input[name="participantPhone[]"]').map(function () { return $(this).val(); }).get()
+                    },
+                    Agenda: agendaDisplay,
+                    AgendaContent: formattedContent
+                };
+
+                $('#dloading').show();
+
+                $.ajax({
+                    url: '@Url.Action("AddMeeting_succ", "Meeting")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(meetingData),
+                    success: function (response) {
+                        $('#dloading').hide();
+                        if (response.Status) {
+                            alert(response.Message);
+                            $('#meetingForm')[0].reset();
+                            $('#meetingUrlSection, #meetingPlatformSection, #participantSection, #pagenda').hide();
+                            $('#meetingLocationSection').hide();
+                            $('#Clientname').text('[Client\'s Name/Team]');
+                            $('#startDateText').text('[Insert date]');
+                            $('#startTimeText').text('[Insert time]');
+                            $('#durationText').text('[Estimated time, e.g., 30 minutes, 1 hour]');
+                            $('#platformText').text('[Insert platform]');
+                            $('#meetingurl').text('[Insert URL]');
+                            $('#endTimeDisplay').text('');
+                            $('#formContainer .form-row:not(:first)').remove();
+                        } else {
+                            alert(response.Message);
+                        }
+                    },
+                    error: function () {
+                        $('#dloading').hide();
+                        alert('An error occurred. Please try again.');
+                    }
+                });
+            });
+
+            // Update meeting
+            $('#updateMeeting').click(function (e) {
+                e.preventDefault();
+                if (!validateForm()) return;
+
+                const agendaDisplay = $('#agendaDisplay').html();
+                const agendaContent = $('#agendaContent').text().trim();
+                const formattedContent = agendaContent
+                    .split('\n')
+                    .map(line => line.trim())
+                    .filter(line => line !== '')
+                    .join('\n');
+
+                var meetingData = {
+                    MeetingId: $('#meetingId').val() || 0,
+                    RequesterName: $('#ReqName').val(),
+                    MeetingTitle: $('#meetingTitle').val(),
+                    MeetingPurpose: $('#meetingPurpose').val(),
+                    ClientName: $('#clientName').val(),
+                    MeetingDateTime: $('#MeetingDateTime').val(),
+                    Duration: $('#duration').val(),
+                    ProjectName: $('#ProjectName').val(),
+                    ProjectId: $('#projectid').val(),
+                    MeetingMode: $('#MeetingMode').val(),
+                    MeetingUrl: $('#MeetingUrl').val(),
+                    MeetingPlatform: $('#MeetingPlatform').val(),
+                    MeetingLocation: $('#MeetingLocation').val(),
+                    TicketId: $('#TicketId').val(),
+                    Participants: {
+                        Names: $('input[name="participantName[]"]').map(function () { return $(this).val(); }).get(),
+                        Emails: $('input[name="participantEmail[]"]').map(function () { return $(this).val(); }).get(),
+                        PhoneNumbers: $('input[name="participantPhone[]"]').map(function () { return $(this).val(); }).get()
+                    },
+                    Agenda: agendaDisplay,
+                    AgendaContent: formattedContent
+                };
+
+                $('#dloading').show();
+
+                $.ajax({
+                    url: '@Url.Action("UpdateMeeting", "Meeting")',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(meetingData),
+                    success: function (response) {
+                        $('#dloading').hide();
+                        if (response.Status) {
+                            alert(response.Message);
+                        } else {
+                            alert(response.Message);
+                        }
+                    },
+                    error: function () {
+                        $('#dloading').hide();
+                        alert('An error occurred. Please try again.');
+                    }
+                });
+            });
+
+            // Form validation
+            function validateForm() {
+                let isValid = true;
+                $('.has-error').text('');
+
+                // Validate common required fields
+                $('#ReqName, #meetingTitle, #clientName, #MeetingDateTime, #ProjectName, #MeetingMode').each(function () {
+                    if (!$(this).val()) {
+                        $(this).next('.has-error').text('This field is required');
+                        isValid = false;
+                    }
+                });
+
+                // Validate mode-specific fields
+                const meetingMode = $('#MeetingMode').val();
+                if (meetingMode === 'Online') {
+                    if (!$('#MeetingUrl').val()) {
+                        $('#MeetingUrl').next('.has-error').text('This field is required');
+                        isValid = false;
+                    }
+                    $('input[name="participantName[]"], input[name="participantEmail[]"], input[name="participantPhone[]"]').each(function () {
+                        if (!$(this).val()) {
+                            $(this).next('.has-error').text('This field is required');
+                            isValid = false;
+                        }
+                    });
+                } else if (meetingMode === 'Offline') {
+                    if (!$('#MeetingLocation').val()) {
+                        $('#MeetingLocation').next('.has-error').text('This field is required');
+                        isValid = false;
+                    }
+                }
+
+                if (!isValid) {
+                    alert('Please fill out all required fields.');
+                }
+                return isValid;
+            }
+        });
+    </script>
+</body>
+</html>

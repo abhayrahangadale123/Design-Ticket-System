@@ -1,0 +1,41 @@
+﻿<form>
+    <div class="form-row">
+        <div class="form-group col-md-12">
+            <label for="">Add Notes</label>
+            <textarea class="form-control" placeholder="Notes" id="noteComment"></textarea>
+            <label class="has-error"></label>
+
+        </div>
+        <div class="form-group col-md-12">
+            <a href="javascript:void(0)" class="btn btn-primary" id="saveNote">Save and Add <span class="spinner"></span></a>
+        </div>
+    </div>
+    <div id="noteDetail">
+
+    </div>
+</form>
+<input type="hidden" value="@ViewBag.PageID" id="hdnPageID" />
+
+<script>
+    LoadNoteDetails();
+    function LoadNoteDetails() {
+        var hdnRelevantID = $(".hdnRelevantID").val().trim();
+        var hdnPageID = $("#hdnPageID").val().trim();
+        $.ajax({
+            url: "/Notes/_SearchNotesDetails",
+            type: "post",
+            data: { "PageID": hdnPageID, "ReleventID": hdnRelevantID },
+            dataType: "html",
+            success: function (result) {
+                $("#noteDetail").html(result);
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+            }
+
+        });
+    }
+</script>

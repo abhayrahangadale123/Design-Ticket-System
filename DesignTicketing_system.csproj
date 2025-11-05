@@ -1,0 +1,788 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DCEC275C-1797-4B05-8358-0B553443A529}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DesignTicketing_system</RootNamespace>
+    <AssemblyName>DesignTicketing_system</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44369</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Dapper, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Dapper.2.1.28\lib\net461\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Newtonsoft.Json.Bson, Version=1.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.Bson.1.0.2\lib\net45\Newtonsoft.Json.Bson.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=6.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\AttachmentsController.cs" />
+    <Compile Include="Controllers\CategoryController.cs" />
+    <Compile Include="Controllers\DeshbordController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\MeetingController.cs" />
+    <Compile Include="Controllers\NotesController.cs" />
+    <Compile Include="Controllers\ProjectController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\TicketController.cs" />
+    <Compile Include="CustomHelper\CommonHelper.cs" />
+    <Compile Include="CustomHelper\CustomAuthorize.cs" />
+    <Compile Include="CustomHelper\ExceptionLogging.cs" />
+    <Compile Include="CustomHelper\FileUploadHelper.cs" />
+    <Compile Include="CustomHelper\LogHelper.cs" />
+    <Compile Include="CustomHelper\MessageHelper.cs" />
+    <Compile Include="CustomHelper\UserManager.cs" />
+    <Compile Include="DataAccessLayer\DAL\Attachemt\DALAttachment.cs" />
+    <Compile Include="DataAccessLayer\DAL\category\DALCategory.cs" />
+    <Compile Include="DataAccessLayer\DAL\DALReports.cs" />
+    <Compile Include="DataAccessLayer\DAL\Deshbord\DALDeshbord.cs" />
+    <Compile Include="DataAccessLayer\DAL\Meeting\DALMeeting.cs" />
+    <Compile Include="DataAccessLayer\DAL\Notes\DALNotes.cs" />
+    <Compile Include="DataAccessLayer\DAL\project\DALproject.cs" />
+    <Compile Include="DataAccessLayer\DAL\Sendemail\Commonemail.cs" />
+    <Compile Include="DataAccessLayer\DAL\ticket\DAlticket.cs" />
+    <Compile Include="DataAccessLayer\DAL\user\DALUserManagement.cs" />
+    <Compile Include="DataAccessLayer\IDAL\Attachment\IDALAttachment.cs" />
+    <Compile Include="DataAccessLayer\IDAL\category\IDALCategory.cs" />
+    <Compile Include="DataAccessLayer\IDAL\CommonSettings\CommonSettings.cs" />
+    <Compile Include="DataAccessLayer\IDAL\Deshbord\IDALDeshbord.cs" />
+    <Compile Include="DataAccessLayer\IDAL\Meeting\IDALMetting.cs" />
+    <Compile Include="DataAccessLayer\IDAL\notes\IDALNotes.cs" />
+    <Compile Include="DataAccessLayer\IDAL\project\IDALProject.cs" />
+    <Compile Include="DataAccessLayer\IDAL\Report\IDALReports.cs" />
+    <Compile Include="DataAccessLayer\IDAL\ticket\Idalticket.cs" />
+    <Compile Include="DataAccessLayer\IDAL\user\IDALUserManagement.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AttachmentModel.cs" />
+    <Compile Include="Models\categorymodel\categorymodel.cs" />
+    <Compile Include="Models\commonsetting\ColumnView.cs" />
+    <Compile Include="Models\commonsetting\commonModel.cs" />
+    <Compile Include="Models\commonsetting\DataTableParams.cs" />
+    <Compile Include="Models\Deshbord\DeshbordModel.cs" />
+    <Compile Include="Models\emailmodel.cs" />
+    <Compile Include="Models\Meeting\MeetingModel.cs" />
+    <Compile Include="Models\NOTE\NotesModel.cs" />
+    <Compile Include="Models\Project\ProjectModel.cs" />
+    <Compile Include="Models\ReportModel\TicketReportModel.cs" />
+    <Compile Include="Models\ResponseModel.cs" />
+    <Compile Include="Models\RoleManagement\RoleRightDetailModel.cs" />
+    <Compile Include="Models\TemplateModel\TemplateModel.cs" />
+    <Compile Include="Models\ticket\TicketlDataModel.cs" />
+    <Compile Include="Models\usermanagement\LoginDetailModel.cs" />
+    <Compile Include="Models\usermanagement\LoginViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\css\bootstrap.min.css" />
+    <Content Include="Content\css\calendar.css" />
+    <Content Include="Content\css\datatables.min.css" />
+    <Content Include="Content\css\login.css" />
+    <Content Include="Content\css\pretty-calendar.css" />
+    <Content Include="Content\css\responsive.css" />
+    <Content Include="Content\css\style.css" />
+    <Content Include="Content\images\14year.svg" />
+    <Content Include="Content\images\avatar.svg" />
+    <Content Include="Content\images\bg.jpg" />
+    <Content Include="Content\images\bg_banner.svg" />
+    <Content Include="Content\images\boss.svg" />
+    <Content Include="Content\images\client.png" />
+    <Content Include="Content\images\clientpoc.png" />
+    <Content Include="Content\images\companies.svg" />
+    <Content Include="Content\images\dashboard.svg" />
+    <Content Include="Content\images\dealclose.jpg" />
+    <Content Include="Content\images\download.jfif" />
+    <Content Include="Content\images\Drawer.svg" />
+    <Content Include="Content\images\fb.svg" />
+    <Content Include="Content\images\gnt.svg" />
+    <Content Include="Content\images\google.png" />
+    <Content Include="Content\images\Icon.png" />
+    <Content Include="Content\images\image 414.png" />
+    <Content Include="Content\images\image 416.png" />
+    <Content Include="Content\images\image 5.png" />
+    <Content Include="Content\images\Informa_logo.png" />
+    <Content Include="Content\images\iso.svg" />
+    <Content Include="Content\images\iso27001.svg" />
+    <Content Include="Content\images\iso9001.svg" />
+    <Content Include="Content\images\lead.jpg" />
+    <Content Include="Content\images\linkedin.svg" />
+    <Content Include="Content\images\loginbg.jpg" />
+    <Content Include="Content\images\login_logo.svg" />
+    <Content Include="Content\images\logo.png" />
+    <Content Include="Content\images\logo.svg" />
+    <Content Include="Content\images\logout.svg" />
+    <Content Include="Content\images\logo_1.png" />
+    <Content Include="Content\images\logo_1_old.png" />
+    <Content Include="Content\images\logo_1__.png" />
+    <Content Include="Content\images\logo_old.png" />
+    <Content Include="Content\images\logo___.png" />
+    <Content Include="Content\images\mail.png" />
+    <Content Include="Content\images\mail.svg" />
+    <Content Include="Content\images\meeting.jpg" />
+    <Content Include="Content\images\mig2.png" />
+    <Content Include="Content\images\notification.svg" />
+    <Content Include="Content\images\orange-tickets.png" />
+    <Content Include="Content\images\outlook.png" />
+    <Content Include="Content\images\three-dots.svg" />
+    <Content Include="Content\images\Untitled-2.png" />
+    <Content Include="Content\images\user.png" />
+    <Content Include="Content\images\Vector.svg" />
+    <Content Include="Content\images\whatsApp.svg" />
+    <Content Include="Content\includes\header.html" />
+    <Content Include="Content\includes\sidebar.html" />
+    <Content Include="Content\Jss\apexcharts\apexcharts.min.js" />
+    <Content Include="Content\Jss\bar_chart.js" />
+    <Content Include="Content\Jss\bootstrap.min.js" />
+    <Content Include="Content\Jss\calendar.js" />
+    <Content Include="Content\Jss\custom.js" />
+    <Content Include="Content\Jss\datatables.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\main.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\main.min.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales-all.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales-all.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\af.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar-dz.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar-kw.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar-ly.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar-ma.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar-sa.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar-tn.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ar.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\bg.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\bs.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ca.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\cs.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\da.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\de.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\el.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\en-au.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\en-gb.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\en-nz.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\es-us.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\es.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\et.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\eu.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\fa.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\fi.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\fr-ca.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\fr-ch.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\fr.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\gl.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\he.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\hi.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\hr.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\hu.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\id.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\is.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\it.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ja.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ka.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\kk.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ko.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\lb.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\lt.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\lv.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\mk.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ms.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\nb.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\nl.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\nn.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\pl.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\pt-br.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\pt.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ro.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\ru.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\sk.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\sl.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\sq.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\sr-cyrl.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\sr.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\sv.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\th.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\tr.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\uk.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\vi.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\zh-cn.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\locales\zh-tw.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\main.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\main.min.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\main.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\main.min.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\google-calendar\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\google-calendar\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\google-calendar\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\google-calendar\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\interaction\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\interaction\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\interaction\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\interaction\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\main.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\main.min.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\luxon\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\luxon\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\luxon\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\luxon\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment-timezone\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment-timezone\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment-timezone\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment-timezone\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\rrule\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\rrule\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\rrule\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\rrule\main.min.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\LICENSE.txt" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\main.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\main.esm.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\main.js" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\main.min.css" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\main.min.js" />
+    <Content Include="Content\Jss\include.js" />
+    <Content Include="Content\Jss\jquery-3.4.1.slim.min.js" />
+    <Content Include="Content\Jss\js.js" />
+    <Content Include="Content\Jss\main.js" />
+    <Content Include="Content\Jss\popper.min.js" />
+    <Content Include="Content\Jss\pretty-calendar.js" />
+    <Content Include="Content\Jss\progressBar.js" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Includes\assets\css\bootstrap.min.css" />
+    <Content Include="Includes\assets\css\font-awesome.min.css" />
+    <Content Include="Includes\assets\css\style.css" />
+    <Content Include="Includes\assets\images\14year.svg" />
+    <Content Include="Includes\assets\images\abc.png" />
+    <Content Include="Includes\assets\images\bg_banner.svg" />
+    <Content Include="Includes\assets\images\boss.svg" />
+    <Content Include="Includes\assets\images\companies.svg" />
+    <Content Include="Includes\assets\images\fb.svg" />
+    <Content Include="Includes\assets\images\iso.svg" />
+    <Content Include="Includes\assets\images\iso27001.svg" />
+    <Content Include="Includes\assets\images\iso9001.svg" />
+    <Content Include="Includes\assets\images\Itsupport.png" />
+    <Content Include="Includes\assets\images\IT_support_logo.png" />
+    <Content Include="Includes\assets\images\linkedin.svg" />
+    <Content Include="Includes\assets\images\logo.svg" />
+    <Content Include="Includes\assets\images\mail.svg" />
+    <Content Include="Includes\assets\images\orange-tickets.png" />
+    <Content Include="Includes\assets\images\product_logo.svg" />
+    <Content Include="Includes\assets\images\whatsApp.svg" />
+    <Content Include="Includes\assets\js\bootstrap.bundle.min.js" />
+    <Content Include="Includes\assets\js\jquery.dataTables.min.js" />
+    <Content Include="Includes\AttachmentNotes.js" />
+    <Content Include="Includes\css\bootstrap-datetimepicker.min.css" />
+    <Content Include="Includes\css\bootstrap-multiselect.css" />
+    <Content Include="Includes\css\bootstrap.min.css" />
+    <Content Include="Includes\css\datatables.min.css" />
+    <Content Include="Includes\css\editor.css" />
+    <Content Include="Includes\css\jquery-ui-timepicker-addon.css" />
+    <Content Include="Includes\css\select2.min.css" />
+    <Content Include="Includes\css\style.css" />
+    <Content Include="Includes\css\toastr.css" />
+    <Content Include="Includes\css\toastr.min.css" />
+    <Content Include="Includes\CustomFormRender.js" />
+    <Content Include="Includes\fonts\fontawesome-webfont.svg" />
+    <Content Include="Includes\html2pdf.bundle.min.js" />
+    <Content Include="Includes\img\bg.jpg" />
+    <Content Include="Includes\img\btn-spinner.gif" />
+    <Content Include="Includes\img\IT_support_logo.png" />
+    <Content Include="Includes\img\jobboard\board1.jpg" />
+    <Content Include="Includes\img\jobboard\board10.jpg" />
+    <Content Include="Includes\img\jobboard\board11.jpg" />
+    <Content Include="Includes\img\jobboard\board12.jpg" />
+    <Content Include="Includes\img\jobboard\board13.jpg" />
+    <Content Include="Includes\img\jobboard\board14.jpg" />
+    <Content Include="Includes\img\jobboard\board15.jpg" />
+    <Content Include="Includes\img\jobboard\board16.jpg" />
+    <Content Include="Includes\img\jobboard\board17.jpg" />
+    <Content Include="Includes\img\jobboard\board18.jpg" />
+    <Content Include="Includes\img\jobboard\board19.jpg" />
+    <Content Include="Includes\img\jobboard\board2.jpg" />
+    <Content Include="Includes\img\jobboard\board20.jpg" />
+    <Content Include="Includes\img\jobboard\board21.jpg" />
+    <Content Include="Includes\img\jobboard\board22.jpg" />
+    <Content Include="Includes\img\jobboard\board23.jpg" />
+    <Content Include="Includes\img\jobboard\board24.jpg" />
+    <Content Include="Includes\img\jobboard\board25.jpg" />
+    <Content Include="Includes\img\jobboard\board26.jpg" />
+    <Content Include="Includes\img\jobboard\board27.jpg" />
+    <Content Include="Includes\img\jobboard\board28.jpg" />
+    <Content Include="Includes\img\jobboard\board29.jpg" />
+    <Content Include="Includes\img\jobboard\board3.jpg" />
+    <Content Include="Includes\img\jobboard\board30.jpg" />
+    <Content Include="Includes\img\jobboard\board31.jpg" />
+    <Content Include="Includes\img\jobboard\board32.jpg" />
+    <Content Include="Includes\img\jobboard\board33.jpg" />
+    <Content Include="Includes\img\jobboard\board34.jpg" />
+    <Content Include="Includes\img\jobboard\board35.jpg" />
+    <Content Include="Includes\img\jobboard\board36.jpg" />
+    <Content Include="Includes\img\jobboard\board37.jpg" />
+    <Content Include="Includes\img\jobboard\board38.jpg" />
+    <Content Include="Includes\img\jobboard\board39.jpg" />
+    <Content Include="Includes\img\jobboard\board4.jpg" />
+    <Content Include="Includes\img\jobboard\board40.jpg" />
+    <Content Include="Includes\img\jobboard\board41.jpg" />
+    <Content Include="Includes\img\jobboard\board42.jpg" />
+    <Content Include="Includes\img\jobboard\board43.jpg" />
+    <Content Include="Includes\img\jobboard\board44.jpg" />
+    <Content Include="Includes\img\jobboard\board45.jpg" />
+    <Content Include="Includes\img\jobboard\board46.jpg" />
+    <Content Include="Includes\img\jobboard\board47.jpg" />
+    <Content Include="Includes\img\jobboard\board48.jpg" />
+    <Content Include="Includes\img\jobboard\board49.jpg" />
+    <Content Include="Includes\img\jobboard\board5.jpg" />
+    <Content Include="Includes\img\jobboard\board50.jpg" />
+    <Content Include="Includes\img\jobboard\board51.jpg" />
+    <Content Include="Includes\img\jobboard\board52.jpg" />
+    <Content Include="Includes\img\jobboard\board53.jpg" />
+    <Content Include="Includes\img\jobboard\board54.jpg" />
+    <Content Include="Includes\img\jobboard\board55.jpg" />
+    <Content Include="Includes\img\jobboard\board56.jpg" />
+    <Content Include="Includes\img\jobboard\board57.jpg" />
+    <Content Include="Includes\img\jobboard\board58.jpg" />
+    <Content Include="Includes\img\jobboard\board59.jpg" />
+    <Content Include="Includes\img\jobboard\board6.jpg" />
+    <Content Include="Includes\img\jobboard\board60.jpg" />
+    <Content Include="Includes\img\jobboard\board61.jpg" />
+    <Content Include="Includes\img\jobboard\board62.jpg" />
+    <Content Include="Includes\img\jobboard\board63.jpg" />
+    <Content Include="Includes\img\jobboard\board64.jpg" />
+    <Content Include="Includes\img\jobboard\board65.jpg" />
+    <Content Include="Includes\img\jobboard\board7.jpg" />
+    <Content Include="Includes\img\jobboard\board8.jpg" />
+    <Content Include="Includes\img\jobboard\board9.jpg" />
+    <Content Include="Includes\img\loading.gif" />
+    <Content Include="Includes\img\loading1.gif" />
+    <Content Include="Includes\img\loginbg.jpg" />
+    <Content Include="Includes\img\logo.png" />
+    <Content Include="Includes\img\logo_.png" />
+    <Content Include="Includes\img\logo_1.png" />
+    <Content Include="Includes\img\logo__1.png" />
+    <Content Include="Includes\img\user.png" />
+    <Content Include="Includes\js\bootstrap-datetimepicker.min.js" />
+    <Content Include="Includes\js\bootstrap-multiselect.js" />
+    <Content Include="Includes\js\bootstrap.min.js" />
+    <Content Include="Includes\js\datatables.min.js" />
+    <Content Include="Includes\js\editor.js" />
+    <Content Include="Includes\js\form-builder.js" />
+    <Content Include="Includes\js\form-render.js" />
+    <Content Include="Includes\js\jquery-3.4.1.slim.min.js" />
+    <Content Include="Includes\js\jquery-3.7.0.min.js" />
+    <Content Include="Includes\js\jquery-ui-sliderAccess.js" />
+    <Content Include="Includes\js\jquery-ui-timepicker-addon.js" />
+    <Content Include="Includes\js\js.js" />
+    <Content Include="Includes\js\popper.min.js" />
+    <Content Include="Includes\js\select2.min.js" />
+    <Content Include="Includes\js\toastr.js" />
+    <Content Include="Includes\js\toastr.min.js" />
+    <Content Include="Includes\SendEmailTab.js" />
+    <Content Include="Includes\Validation.js" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Includes\fonts\fontawesome-webfont.eot" />
+    <Content Include="Includes\fonts\fontawesome-webfont.ttf" />
+    <Content Include="Includes\fonts\fontawesome-webfont.woff" />
+    <Content Include="Includes\fonts\FontAwesome.otf" />
+    <Content Include="Content\images\status-icon-vector-image-can-be-used-battery-power_120816-392181.avif" />
+    <Content Include="Content\images\ticket-icon-vector-design-template-white-background_731715-3248.avif" />
+    <Content Include="Content\Jss\apexcharts\locales\ar.json" />
+    <Content Include="Content\Jss\apexcharts\locales\ca.json" />
+    <Content Include="Content\Jss\apexcharts\locales\cs.json" />
+    <Content Include="Content\Jss\apexcharts\locales\de.json" />
+    <Content Include="Content\Jss\apexcharts\locales\el.json" />
+    <Content Include="Content\Jss\apexcharts\locales\en.json" />
+    <Content Include="Content\Jss\apexcharts\locales\es.json" />
+    <Content Include="Content\Jss\apexcharts\locales\fa.json" />
+    <Content Include="Content\Jss\apexcharts\locales\fi.json" />
+    <Content Include="Content\Jss\apexcharts\locales\fr.json" />
+    <Content Include="Content\Jss\apexcharts\locales\he.json" />
+    <Content Include="Content\Jss\apexcharts\locales\hi.json" />
+    <Content Include="Content\Jss\apexcharts\locales\hr.json" />
+    <Content Include="Content\Jss\apexcharts\locales\hu.json" />
+    <Content Include="Content\Jss\apexcharts\locales\hy.json" />
+    <Content Include="Content\Jss\apexcharts\locales\id.json" />
+    <Content Include="Content\Jss\apexcharts\locales\it.json" />
+    <Content Include="Content\Jss\apexcharts\locales\ja.json" />
+    <Content Include="Content\Jss\apexcharts\locales\ka.json" />
+    <Content Include="Content\Jss\apexcharts\locales\ko.json" />
+    <Content Include="Content\Jss\apexcharts\locales\lt.json" />
+    <Content Include="Content\Jss\apexcharts\locales\nb.json" />
+    <Content Include="Content\Jss\apexcharts\locales\nl.json" />
+    <Content Include="Content\Jss\apexcharts\locales\pl.json" />
+    <Content Include="Content\Jss\apexcharts\locales\pt-br.json" />
+    <Content Include="Content\Jss\apexcharts\locales\pt.json" />
+    <Content Include="Content\Jss\apexcharts\locales\rs.json" />
+    <Content Include="Content\Jss\apexcharts\locales\ru.json" />
+    <Content Include="Content\Jss\apexcharts\locales\se.json" />
+    <Content Include="Content\Jss\apexcharts\locales\sk.json" />
+    <Content Include="Content\Jss\apexcharts\locales\sl.json" />
+    <Content Include="Content\Jss\apexcharts\locales\sq.json" />
+    <Content Include="Content\Jss\apexcharts\locales\th.json" />
+    <Content Include="Content\Jss\apexcharts\locales\tr.json" />
+    <Content Include="Content\Jss\apexcharts\locales\ua.json" />
+    <Content Include="Content\Jss\apexcharts\locales\zh-cn.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\OneNote Table Of Contents.onetoc2" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\bootstrap\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\core\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\daygrid\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\google-calendar\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\google-calendar\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\interaction\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\interaction\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\list\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\luxon\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\luxon\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment-timezone\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment-timezone\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\moment\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\OneNote Table Of Contents.onetoc2" />
+    <Content Include="Content\Jss\fullcalendar\packages\rrule\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\rrule\README.md" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\package.json" />
+    <Content Include="Content\Jss\fullcalendar\packages\timegrid\README.md" />
+    <None Include="Scripts\jquery-3.7.0-vsdoc.js" />
+    <Content Include="Scripts\jquery-3.7.0.js" />
+    <Content Include="Scripts\jquery-3.7.0.min.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.js" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Uploads\1025\Attachment\05b9fc7f-d729-4918-89fa-4592516d79a0.png" />
+    <Content Include="Uploads\1025\Attachment\15284fa2-b088-42a0-8598-f5994679372a.png" />
+    <Content Include="Uploads\1025\Attachment\20d6e0b7-5d72-4b77-a520-5f1a5f2787b7.png" />
+    <Content Include="Uploads\1025\Attachment\2a7894d8-57db-4412-934f-eda716deca11.png" />
+    <Content Include="Uploads\1025\Attachment\391fa691-1cfb-4ee3-95f2-1b31cf3d0b02.png" />
+    <Content Include="Uploads\1025\Attachment\44d83e0b-c286-4ab0-96a2-0c24c1d278b7.png" />
+    <Content Include="Uploads\1025\Attachment\5793ec22-5b17-4391-970e-65ee81093e89.png" />
+    <Content Include="Uploads\1025\Attachment\630678a9-a568-4afb-a894-8e5c9f2dc711.png" />
+    <Content Include="Uploads\1025\Attachment\66810764-bb9b-4eab-aa00-641264b3c6ad.png" />
+    <Content Include="Uploads\1025\Attachment\67f51900-5b23-48ee-95cd-dcf9ed512fbe.png" />
+    <Content Include="Uploads\1025\Attachment\7065eca6-c128-4982-9cfe-133887e38a24.png" />
+    <Content Include="Uploads\1025\Attachment\7fcb4071-2e6d-46bc-9148-17c743d2da5a.png" />
+    <Content Include="Uploads\1025\Attachment\838ba812-1e69-45d9-86cb-d9748fb60055.png" />
+    <Content Include="Uploads\1025\Attachment\adb4421e-83a9-4a52-b5ae-ae66f0ab7230.png" />
+    <Content Include="Uploads\1025\Attachment\c6b3d982-1131-4fff-82a8-1c661ea1a706.png" />
+    <Content Include="Uploads\1025\Attachment\d042eac9-4561-438c-bd48-fee2979254a0.png" />
+    <Content Include="Uploads\1025\Attachment\e41aeafd-edd3-48c8-b865-b25fe08c3841.png" />
+    <Content Include="Uploads\1025\Attachment\f1eab165-400d-41b1-88e5-c4b9b11f5791.png" />
+    <Content Include="Uploads\1040\Attachment\d0d444fc-9c37-40f2-8ef7-f9894bcd37ca.png" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Ticket\Index.cshtml" />
+    <Content Include="Views\Ticket\Detail.cshtml" />
+    <Content Include="Views\Ticket\_SearchInfo.cshtml" />
+    <Content Include="Views\Ticket\_SearchDeals.cshtml" />
+    <Content Include="Views\Ticket\_SearchSideBarInfo.cshtml" />
+    <Content Include="Views\Attachments\Index.cshtml" />
+    <Content Include="Views\Attachments\_SearchAttachments.cshtml" />
+    <Content Include="Views\Attachments\_SearchAttachmentDetails.cshtml" />
+    <Content Include="Views\Notes\_SearchNotes.cshtml" />
+    <Content Include="Views\Notes\_SearchNotesDetails.cshtml" />
+    <Content Include="Views\Project\Index.cshtml" />
+    <Content Include="Views\Project\addproject.cshtml" />
+    <Content Include="Views\Category\Index.cshtml" />
+    <Content Include="Views\Category\addcategory.cshtml" />
+    <Content Include="Views\Report\ticket.cshtml" />
+    <Content Include="Views\Meeting\Index.cshtml" />
+    <Content Include="Views\Meeting\_MeetingInfo.cshtml" />
+    <Content Include="Views\Meeting\AddMeeting.cshtml" />
+    <Content Include="Views\Meeting\GetMeeting.cshtml" />
+    <Content Include="Views\Ticket\_SearchActivities.cshtml" />
+    <Content Include="Views\Deshbord\Index.cshtml" />
+    <Content Include="Uploads\1025\Attachment\1f72422b-4224-43bc-bec2-61d88ce0e68d.xlsx" />
+    <Content Include="Uploads\1025\Attachment\35fc7926-4599-45c5-9d86-c5161e29cc2a.xlsx" />
+    <Content Include="Uploads\1025\Attachment\57beb8a1-fe24-4de5-8348-3f468360174a.xlsx" />
+    <Content Include="Uploads\1025\Attachment\62ddc1d7-e7c5-4089-add1-aaadc7d92025.xlsx" />
+    <Content Include="Uploads\1025\Attachment\63858029-b21f-4fd7-9af7-52d775773926.pdf" />
+    <Content Include="Uploads\1025\Attachment\8f1ae5ad-69b6-4806-bed3-6bcdedd20d79.xlsx" />
+    <Content Include="Uploads\1025\Attachment\ad7ed631-e77d-47ea-bafd-1c0f7be08eb3.xlsx" />
+    <Content Include="Uploads\1025\Attachment\c690e3ca-70e6-405d-9cc0-6425e794d345.xlsx" />
+    <Content Include="Uploads\1025\Attachment\d8382757-9836-413e-b96a-c6d4bd90c662.csv" />
+    <Content Include="Uploads\1025\Attachment\fb158e5c-8424-4f6a-b771-14a818b5f360.xlsx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Content\js\apexcharts\" />
+    <Folder Include="Content\js\fullcalendar\packages\core\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.7.0.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.0.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\bootstrap\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\core\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\daygrid\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\google-calendar\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\interaction\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\list\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\luxon\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\moment-timezone\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\moment\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\rrule\main.d.ts" />
+    <TypeScriptCompile Include="Content\Jss\fullcalendar\packages\timegrid\main.d.ts" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>59946</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44369/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

@@ -1,0 +1,300 @@
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.dll.config
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.pdb
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\csc.exe
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\csc.exe.config
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\csc.rsp
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\csi.exe
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\csi.exe.config
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\csi.rsp
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Managed.Core.targets
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.AppContext.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Collections.Immutable.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Console.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Globalization.Calendars.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.Compression.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.FileSystem.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Net.Http.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Net.Sockets.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Reflection.Metadata.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.ValueTuple.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XmlDocument.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XPath.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\vbc.exe
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\vbc.exe.config
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\vbc.rsp
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\VBCSCompiler.exe
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\roslyn\VBCSCompiler.exe.config
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Antlr3.Runtime.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Dapper.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Microsoft.Web.Infrastructure.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Buffers.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Memory.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Net.Http.Formatting.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Numerics.Vectors.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Threading.Tasks.Extensions.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Helpers.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Http.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Http.WebHost.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Mvc.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Optimization.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Razor.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Deployment.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Razor.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\WebGrease.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Dapper.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.pdb
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Buffers.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Memory.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Net.Http.Formatting.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Numerics.Vectors.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Threading.Tasks.Extensions.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Http.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Http.WebHost.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Helpers.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Mvc.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Optimization.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.Razor.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Deployment.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Razor.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Antlr3.Runtime.pdb
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.csproj.AssemblyReference.cache
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.csproj.CoreCompileInputs.cache
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\obj\Release\DesignTi.64ABBBB8.Up2Date
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.dll
+D:\informa\Informa MPC (2) 1\Informa MPC\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.pdb
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.dll.config
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.pdb
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\csc.exe
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\csc.exe.config
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\csc.rsp
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\csi.exe
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\csi.exe.config
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\csi.rsp
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Managed.Core.targets
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.AppContext.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Collections.Immutable.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Console.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Globalization.Calendars.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.Compression.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.FileSystem.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Net.Http.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Net.Sockets.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Reflection.Metadata.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.ValueTuple.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XmlDocument.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XPath.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\vbc.exe
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\vbc.exe.config
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\vbc.rsp
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\VBCSCompiler.exe
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\roslyn\VBCSCompiler.exe.config
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Antlr3.Runtime.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Dapper.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Microsoft.Web.Infrastructure.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Buffers.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Memory.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Net.Http.Formatting.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Numerics.Vectors.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Runtime.CompilerServices.Unsafe.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Threading.Tasks.Extensions.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Helpers.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Http.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Http.WebHost.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Mvc.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Optimization.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Razor.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Deployment.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Razor.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\WebGrease.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Dapper.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.pdb
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Buffers.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Memory.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Net.Http.Formatting.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Numerics.Vectors.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Runtime.CompilerServices.Unsafe.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Threading.Tasks.Extensions.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Http.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Http.WebHost.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Helpers.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Mvc.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Optimization.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.Razor.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Deployment.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Razor.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Antlr3.Runtime.pdb
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.csproj.AssemblyReference.cache
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.csproj.CoreCompileInputs.cache
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\obj\Release\DesignTi.64ABBBB8.Up2Date
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.dll
+D:\ticket_system_abhay\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.pdb
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.dll.config
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\DesignTicketing_system.pdb
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\csc.exe
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\csc.exe.config
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\csc.rsp
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\csi.exe
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\csi.exe.config
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\csi.rsp
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Managed.Core.targets
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\Microsoft.Win32.Primitives.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.AppContext.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Collections.Immutable.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Console.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Diagnostics.StackTrace.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Globalization.Calendars.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.Compression.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.Compression.ZipFile.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.FileSystem.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.IO.FileSystem.Primitives.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Net.Http.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Net.Sockets.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Reflection.Metadata.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Encoding.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.Primitives.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Text.Encoding.CodePages.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Threading.Tasks.Extensions.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.ValueTuple.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.ReaderWriter.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XmlDocument.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XPath.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\System.Xml.XPath.XDocument.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\vbc.exe
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\vbc.exe.config
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\vbc.rsp
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\VBCSCompiler.exe
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\roslyn\VBCSCompiler.exe.config
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Antlr3.Runtime.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Dapper.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Microsoft.Web.Infrastructure.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Buffers.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Memory.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Net.Http.Formatting.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Numerics.Vectors.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Runtime.CompilerServices.Unsafe.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Threading.Tasks.Extensions.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Helpers.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Http.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Http.WebHost.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Mvc.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Optimization.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Razor.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Deployment.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Razor.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\WebGrease.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Dapper.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.pdb
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.Bson.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Buffers.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Memory.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Net.Http.Formatting.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Numerics.Vectors.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Runtime.CompilerServices.Unsafe.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Threading.Tasks.Extensions.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Http.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Http.WebHost.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Helpers.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Mvc.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Optimization.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.Razor.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Deployment.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\System.Web.WebPages.Razor.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Newtonsoft.Json.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Antlr3.Runtime.pdb
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.csproj.AssemblyReference.cache
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.csproj.CoreCompileInputs.cache
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\obj\Release\DesignTi.64ABBBB8.Up2Date
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.dll
+C:\CYLSYS\ticket\ticket_system_19_06_2025\ticket_system\DesignTicketing_system\obj\Release\DesignTicketing_system.pdb

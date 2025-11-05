@@ -1,0 +1,298 @@
+﻿@*@Model DesignTicketing_system.Models.categorymodel*@
+@*@using DesignTicketing_system.Models.categorymodel*@
+
+
+@{
+    ViewBag.Title = "addmail_workflow";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<style>
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 20px;
+        width: 20px;
+        left: 1px;
+        bottom: 1px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 48px;
+        height: 22px;
+        top: 4px;
+    }
+</style>
+
+<div class="container-fluid mt-5">
+
+    <div class="row">
+
+        <div class="col-md-12 p-0">
+
+            <ul class="nav">
+
+                <li class="nav-item"> <a class="nav-link" href="/settings/mail_workflow"> Statistics</a> </li>
+
+                <li class="nav-item">
+
+                    <a class="nav-link text-dark" href="/settings/addmail_workflow">
+
+                        <strong>
+
+                            Data CATEgory Flow
+
+                        </strong>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+            <hr class="m-0">
+
+        </div>
+
+        <article class="col-md-12">
+
+            <form id="workflowForm">
+
+                <div class="row pt-2 pb-2 bg-light">
+
+                    <div class="col-md-12">
+
+                        <h3> Add Category Details</h3>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Job Category <span class="text-danger">*</span></label>
+                            <select class="form-control" id="category" )>
+                                <option value="">Select Category</option>
+                                <option value="1" )>Collaterals</option>
+                                <option value="2" )>Onsite Branding</option>
+                                <option value="3" )>Social Media</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+
+                        <label for="category" style=" float: left;">
+
+                            Sub Category Name
+
+                        </label>
+                        <input type="text" class="form-control" id="subcategory" placeholder="Category Name">
+
+                    </div>
+                    <div class=" col-md-6">
+
+                        <label for="approvalname" style="float: left;">
+
+                            Description
+
+                        </label>
+
+                        <input type="text" class="form-control" id="decription" placeholder="Description">
+
+                    </div>
+
+
+
+                    @*   <div class="col-md-6">
+
+                            <label for="approvalemail"> CC Mail IDS</label>
+
+                            <input type="text" class="form-control" id="mailcc" placeholder="CC Mail IDS">
+
+                        </div>
+                        <div class="col-md-6">
+
+                            <label for="approvalemail">BCC Mail IDS</label>
+
+                            <input type="text" class="form-control" id="mailBCC" placeholder="BCC Mail IDS">
+
+                        </div>*@
+
+
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-12 mt-3">
+
+                        <button class="btn btn-primary" id="addWork"> Add</button>
+
+                        <button class="btn btn-primary"> Save and New</button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </article>
+
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $('#enableMail').change(function () {
+
+            $('#MailSendTime').prop('disabled', $(this).is(':checked'));
+
+        });
+
+    });</script>
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#addWork").click(function () {
+
+            //Event.preventDe
+            debugger;
+            /*  event.preventDefault();*/
+
+            console.log("btn click");
+
+            $(".validation-message").remove();
+
+            /* var category = $("#category").val();
+ */
+            var category = $("#category").val();
+            var subcategory = $("#subcategory").val();
+
+            var description = $("#decription").val();
+
+            /*var approvaldesignation = $("#approvaldesignation").val();
+
+            var approvalemail = $("#approvalemail").val();*/
+            /* var mailBCC = $("#mailBCC").val();
+
+            var mailcc = $("#mailcc").val();*/
+
+
+
+
+            // Validate each field
+
+
+            if (!category) {
+
+                displayValidationMessage("category", "category  required.");
+
+                return;
+
+            }
+
+            if (!subcategory) {
+
+                displayValidationMessage("MailBox", "MailBox is required.");
+
+                return;
+
+            }
+
+            /*  if (!approvalemail) {
+
+                  displayValidationMessage("leadStageFilter", "Lead is required.");
+
+                  return;
+
+              }*/
+
+
+
+
+
+            var data = {
+
+
+
+                CategoryID: category,
+                SubCategoryName: subcategory,
+
+                decription: description,
+
+                /*   ToEmail: approvalemail,
+                   category: category,*/
+
+            };
+            debugger;
+            $.ajax({
+
+
+                url: "/Category/AddsharedFlow",
+
+                type: "post",
+
+                data: JSON.stringify(data),
+
+                contentType: "application/json; charset=utf-8",
+
+                dataType: "json",
+
+                success: function (result) {
+
+                    if (result["Status"] == true) {
+                        toastr.options.timeOut = 5000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["success"](result["Message"]);
+
+                        window.location.href = "/Category/index";
+
+                    } else {
+
+                        toastr.options.timeOut = 10000;
+                        toastr.options.extendedTimeOut = 2000;
+                        toastr["error"](result["Message"]);
+
+                    }
+
+                },
+
+                error: function (xhr) {
+
+                    if (xhr.status === 401) {
+
+                        window.location.reload();
+
+                        return;
+
+                    }
+
+                    toastr["error"]("Something went wrong. Please try after some time.");
+
+                }
+
+            });
+
+        })
+
+    })
+
+    function displayValidationMessage(fieldId, message) {
+
+        // Display validation message next to the input field $("#" + fieldId).after('<span class="validation-message" style="color: red;">' + message + '</span>');
+
+    }</script>

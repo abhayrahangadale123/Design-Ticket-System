@@ -1,0 +1,305 @@
+﻿@*@model IEnumerable<CRMITStaffing.Models.CommonSettings.GMailWorkFlowModel>*@
+@{
+    ViewBag.Title = "mail_workflow";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<style>
+    .dataTables_wrapper .dataTables_length select {
+        border: 1px solid #aaa;
+        border-radius: 3px;
+        padding: .375rem 1.75rem .375rem .75rem !important;
+        background-color: transparent;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0px !important;
+        margin-left: -1px !important;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12 p-0">
+            <ul class="nav">
+                <li class="nav-item"> <a class="nav-link" href="/Project/index">Statistics</a> </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark" href="/settings/addshared_workflow">
+                        <strong>
+                            Data shared Flow
+                        </strong>
+                    </a>
+                </li>
+            </ul>
+            <hr class="m-0">
+        </div>
+        <article class="col-md-12">
+            <div class="row" style="margin-top:1%;">
+                <div class="col-md-10">
+                </div>
+                <div class="col-md-1">
+                    <a href="/Project/addproject" class="btn btn-secondary float-right ml-1">+</a>
+                </div>
+                <div class="col-md-1">
+                    <button class="btn btn-success" onclick="exportfn()"><i class="bi bi-file-earmark-excel"></i></button>
+                </div>
+
+            </div>
+
+            <br />
+            <div class="table-responsive">
+                <table class="table mt-2" id="workData">
+                    <thead>
+                        <tr>
+
+                            <th scope="col">Project ID</th>
+                            <th scope="col">Project Name</th>
+                            @*<th scope="col">ProjectName </th>*@
+                            <th scope="col">Project Description </th>
+                          
+                            @* <th scope="col">BCC Mail IDS</th>
+                                <th scope="col">CC Mail IDS</th>*@
+                            <th scope="col">Action</th>
+
+
+                        </tr>
+                    </thead>
+
+                </table>
+            </div>
+        </article>
+    </div>
+</div>
+
+<link rel="stylesheet" type="text/css" href="
+https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css" />
+<script type="text/javascript" charset="utf8" src="
+https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" charset="utf8" src="
+https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script src="
+https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+
+
+<script>
+        $(document).ready(function () {
+        var table = $('#workData').DataTable({
+            serverSide: true,
+        ajax: {
+            url: '/Project/GetsharedFlowList',
+        type: 'POST',
+        data: function (data) {
+          data.searchText = data.search.value;
+        data.sortColumn = data.columns[data.order[0].column].data;
+        data.sortDirection = data.order[0].dir;
+        data.start = data.start;
+        data.length = data.length;
+                },
+            },
+        language: {
+            emptyTable: "No record found.",
+        processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw" style="color:#2a2b2b;"></i><span class="sr-only">Loading...</span>'
+            },
+        aoColumnDefs: [
+        {bSortable: false, aTargets: [2] }, // Disable sorting for the action column
+        {bSearchable: false, aTargets: [2] } // Disable searching for the action column
+        ],
+        columns: [
+            // Your existing columns...
+            { data: 'id' },
+            { data: 'project_name' },
+         /*   { data: 'ProjectName' },*/
+            { data: 'description' },
+           /* { data: 'Designation' },
+            { data: 'ToEmail' },*/
+          /*  { data: 'MailBCC' },
+            { data: 'MailCC' },*/
+
+        {
+            data: null,
+        render: function (data, type, row) {
+                        // Generate HTML for the Action column
+                        var actionHtml = '<div class="btn-group" style="margin-top: -9px; height: 34px;">' +
+            '<button type="button" class="btn btn-primary">Action</button>' +
+            '<button type="button" class="btn btn-primary dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">' +
+                '<span class="sr-only">Toggle Dropdown</span>' +
+                '</button>' +
+                            '<div class="dropdown-menu">' +
+
+
+                            //(row.WorkFlowAction == false ? '<label class="dropdown-item activatedropdown" onclick="active(' + row.shareFlowId + ')">Active</label>' : '<label class="dropdown-item inactivatedropdown" onclick="Deactive(' + row.shareFlowId +  ')">Inactive</label>') +
+                            //'<label class="dropdown-item deletedropdown" onclick="editFunction(' + row.WorkFlowId + ')">Edit</label>' +
+                            '<label class="dropdown-item deletedropdown" onclick="deleteFunction(' + row.id + ')">Delete</label>' +
+                '</div>' +
+            '</div>';
+        return actionHtml;
+                    }
+                }
+        ],
+        paging: true,
+        pageLength: 10,
+        searching: true,
+        dom: '<"top row"<"col-6"l><"col-6"f>>rt<"bottom"ip>',
+        buttons: [
+        {
+            extend: 'colvis',
+        text: 'Select Columns',
+        className: 'btn btn-primary',
+        columns: ':gt(0)'
+                }
+        ]
+        });
+    });
+</script>
+
+<script>
+
+    function editFunction(workflowId) {
+        window.location.href = `/settings/mail_workflow/${workflowId}/edit`;
+        // console.log("Edit function called for WorkflowId: " + workflowId);
+    }
+
+    function deleteFunction(workflowId) {
+        // Ask for confirmation before proceeding
+        var isConfirmed = confirm("Are you sure you want to delete?");
+
+        if (!isConfirmed) {
+            return; // Do nothing if the user cancels the deletion
+        }
+
+        $.ajax({
+            url: "/Project/Deleteshared",
+            type: "DELETE",
+            data: {
+                id: workflowId,
+                active: true
+            },
+            //  contentType: "application/json; charset=utf-8",
+            //dataType: "json",
+            success: function (result) {
+                if (result["Status"] == true) {
+                    toastr["success"](result["Message"]);
+                    window.location.href = "/Project/index";
+                } else {
+                    alert("Error occurred while updating data.");
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+                toastr["error"]("Something went wrong. Please try after some time.");
+            }
+        });
+
+        console.log("Delete function called");
+    }
+
+
+
+    function active(workflowId) {
+        $.ajax({
+            url: "/Settings/Activeshareflow",
+            type: "POST",
+            data: {
+                id: workflowId,
+                active: true
+            },
+            //  contentType: "application/json; charset=utf-8",
+            //dataType: "json",
+            success: function (result) {
+
+                if (result["Status"] == true) {
+                    toastr["success"](result["Message"]);
+                    //console.log(result);
+                    //alert(result.Message)
+                    window.location.href = "/settings/shared_workflow";
+
+                } else {
+
+                    alert("Error occurred while updating data.");
+
+                }
+
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+                toastr["error"]("Something went wrong. Please try after some time.");
+            }
+        });
+    }
+    function Deactive(workflowId) {
+        $.ajax({
+            url: "/Settings/ActiveWork",
+            type: "POST",
+            data: {
+                id: workflowId,
+                active: false
+            },
+            //  contentType: "application/json; charset=utf-8",
+            //dataType: "json",
+            success: function (result) {
+
+                if (result["Status"] == true) {
+                    toastr["success"](result["Message"]);
+                    //console.log(result);
+                    //alert(result.Message)
+                    window.location.href = "/settings/mail_workflow";
+
+                } else {
+
+                    alert("Error occurred while updating data.");
+
+                }
+
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+                toastr["error"]("Something went wrong. Please try after some time.");
+            }
+        });
+    }
+</script>
+<script>
+    function exportfn() {
+        var tableData = [];
+        var columns = [];
+
+        // Get column names from the table header
+        $('#workData thead th').each(function () {
+            columns.push($(this).text());
+        });
+
+        // Iterate through each row in the table body
+        $('#workData tbody tr').each(function () {
+            var rowData = [];
+
+            // Iterate through each column in the row
+            $(this).find('td').each(function () {
+                rowData.push($(this).text());
+            });
+
+            tableData.push(rowData);
+        });
+
+        // Create Excel workbook and sheet
+        var wb = XLSX.utils.book_new();
+        var ws = XLSX.utils.aoa_to_sheet([columns].concat(tableData));
+
+        // Append sheet to the workbook
+        XLSX.utils.book_append_sheet(wb, ws, 'WorkFlowData');
+
+        // Save the workbook as an Excel file
+        XLSX.writeFile(wb, 'WorkFlowData.xlsx');
+    }
+</script>
+
+

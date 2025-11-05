@@ -1,0 +1,17 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<div id="divMeetingSearch">
+    @Html.Partial("_SearchMeeting")
+</div>
+
+<div id="divMeetingDetails">
+    @Html.Partial("_SearchMeetingDetails")
+</div>
+
+@section scripts {
+    <script src="~/Scripts/Meeting/MeetingScript.js"></script>
+}

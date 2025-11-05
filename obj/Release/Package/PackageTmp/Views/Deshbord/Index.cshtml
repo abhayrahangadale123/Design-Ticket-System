@@ -1,0 +1,447 @@
+﻿@model DesignTicketing_system.Models.Deshbord.DeshbordModel
+@using Newtonsoft.Json
+
+
+@{
+    var monthly = (List<DesignTicketing_system.Models.Deshbord.MonthlyTicketSummaryModel>)ViewBag.MonthlyData;
+    var yearly = (List<DesignTicketing_system.Models.Deshbord.YearlyTicketSummaryModel>)ViewBag.YearlyData;
+    var selectedYear = ViewBag.SelectedYear;
+}
+
+@{
+    ViewBag.Title = "Index";
+}
+
+@*<h2>Deshbord</h2>*@
+
+
+@*@model CRMITStaffing.Models.DashboardInfo.TicketStatusDashModel*@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Design Ticketing System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+          crossorigin="anonymous" />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <style>
+
+        body {
+            font-family: "Poppins", sans-serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #376681;
+            border-radius: 5px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #555;
+            }
+
+        a, button {
+            transition: 0.3s all ease;
+        }
+
+            a:hover, a:focus,
+            button:hover, button:focus {
+                text-decoration: none !important;
+                outline: none !important;
+                box-shadow: none !important;
+            }
+
+        .navbar {
+            padding: 0;
+            background: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+        }
+
+        #sidebar {
+            min-width: 80px;
+            max-width: 80px;
+            transition: all .3s;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+            border-radius: 20px;
+        }
+
+            #sidebar.active {
+                min-width: 250px;
+                max-width: 250px;
+                height: 100vh;
+                overflow-y: auto;
+            }
+
+        #content {
+            height: 100vh;
+            transition: all .3s;
+            overflow-y: auto;
+        }
+
+        .mycard {
+            background: #fff;
+            border: 1px solid #aeabd8;
+            box-shadow: 0 0 4px rgba(0,0,0,0.25);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            text-align: center;
+        }
+
+            .mycard h6 {
+                margin-bottom: .5rem;
+            }
+
+            .mycard h4 {
+                margin-bottom: 1rem;
+            }
+
+            .mycard .btn {
+                font-size: .9rem;
+                padding: .25rem .5rem;
+            }
+    </style>
+</head>
+<body>
+    <div class="wrapper d-flex align-items-stretch">
+        <!-- Sidebar (optional) -->
+        @*<nav id="sidebar" class="bg-light active"
+
+            file-include-html="assets/includes/sidebar.html"></nav>*@
+
+        <!-- Page Content -->
+        <div id="content" class="container-fluid">
+            <!-- Header -->
+            @*<div id="header_fixed" class="row">
+                <div class="col-12 p-0">
+                <nav class="navbar navbar-expand-lg navbar-light px-3"
+
+                                             file-include-html="assets/includes/header.html"></nav>
+                </div>
+                </div>*@
+
+            <!-- Summary Cards -->
+            <div class="row my-5">
+                <div class="col-md-2"><div class="mycard"><h6>Total Tickets</h6>@Model.TotalTickets<h4></h4><button class="btn btn-success">View</button></div></div>
+                @*<div class="col-md-2"><div class="mycard"><h6>Overdue</h6><h4>@Model.Overdue</h4><button class="btn btn-success">View</button></div></div>*@
+                <div class="col-md-2"><div class="mycard"><h6>Open Tickets</h6><h4>@Model.Open_Ticket</h4><button class="btn btn-success">View</button></div></div>
+                <div class="col-md-2"><div class="mycard"><h6>Closed</h6><h4>@Model.Closed</h4><button class="btn btn-success">View</button></div></div>
+                @*<div class="col-md-2"><div class="mycard"><h6>On Hold</h6><h4>@Model.Hold</h4><button class="btn btn-success">View</button></div></div>*@
+                <div class="col-md-2"><div class="mycard"><h6>Unassigned</h6><h4>@Model.Unassigned</h4><button class="btn btn-success">View</button></div></div>
+                <div class="col-md-2"><div class="mycard"><h6>Approved</h6><h4>@Model.Approved</h4><button class="btn btn-success">View</button></div></div>
+                @*<div class="col-md-2"><div class="mycard"><h6>Rejected</h6><h4>@Model.Rejected</h4><button class="btn btn-success">View</button></div></div>*@
+
+            </div>
+
+            <div class="row my-5">
+                <!-- Bar chart -->
+                <div class="col-md-7 d-flex">
+                    <div class="mycard flex-grow-1">
+                        <div id="chart" class="h-100"></div>
+                    </div>
+                </div>
+                <!-- Line chart -->
+                <div class="col-md-5 d-flex">
+                    <div class="mycard flex-grow-1">
+                        <div id="lineGraph" class="h-100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-ENjdO4Dr2bkBIFxQpeoA6QpH5gfAzv5Wwl9uvq6Bmlj4aXoU7ltE3MoK7ZeZDyx"
+            crossorigin="anonymous"></script>
+    <script src="assets/js/include.js"></script>
+
+    @*<script>
+
+            document.addEventListener("DOMContentLoaded", () => {
+
+                const barOptions = {
+
+                    series: [{
+
+                        name: "Tickets",
+
+                        data: [30, 40, 45, 50, 49, 60, 70, 91, 125]
+
+                    }],
+
+                    chart: {
+
+                        type: "bar",
+
+                        height: 350,
+
+                        toolbar: {
+
+                            show: true,
+
+                            tools: {
+
+                                download: true,       // show the download icon
+
+                                selection: false,
+
+                                zoom: false,
+
+                                zoomin: false,
+
+                                zoomout: false,
+
+                                pan: false,
+
+                                reset: false,
+
+                            },
+
+                            export: {
+
+                                csv: {
+
+                                    filename: 'tickets_data',
+
+                                    columnDelimiter: ',',
+
+                                    headerCategory: 'Year',
+
+                                    headerValue: 'Tickets'
+
+                                },
+
+                                svg: { filename: 'tickets_chart' },
+
+                                png: { filename: 'tickets_chart' }
+
+                            }
+
+                        }
+
+                    },
+
+                    plotOptions: {
+
+                        bar: {
+
+                            borderRadius: 4,
+
+                            columnWidth: '50%'
+
+                        }
+
+                    },
+
+                    dataLabels: {
+
+                        enabled: true,
+
+                        style: {
+
+                            fontSize: '14px',
+
+                            colors: ['#fff']
+
+                        },
+
+                        formatter: val => val
+
+                    },
+
+                    xaxis: {
+
+                        categories: ["1991", "1992", "1993", "1994", "1995", "1996", "1997", "1998", "1999"],
+
+                        labels: { rotate: 0 }
+
+                    },
+
+                    yaxis: {
+
+                        title: { text: "Number of Tickets" }
+
+                    },
+
+                    tooltip: {
+
+                        y: { formatter: val => `${val} tickets` }
+
+                    },
+
+                    colors: ['#328af1']
+
+                };
+
+                new ApexCharts(document.querySelector("#chart"), barOptions).render();
+
+                // 2) Support-requests line chart
+
+                const lineOptions = {
+
+                    series: [{
+
+                        name: "Support Requests",
+
+                        data: [10, 41, 35, 51, 49, 62, 69, 91, 148]
+
+                    }],
+
+                    chart: {
+
+                        type: "line",
+
+                        height: 350,
+
+                        zoom: { enabled: false },
+
+                        toolbar: { show: true }  // if you want download here too
+
+                    },
+
+                    dataLabels: { enabled: false },
+
+                    stroke: { curve: "smooth", width: 3 },
+
+                    title: { text: "Support Requests Over Time", align: "left" },
+
+                    grid: {
+
+                        row: {
+
+                            colors: ['#f3f3f3', 'transparent'],
+
+                            opacity: 0.8
+
+                        }
+
+                    },
+
+                    xaxis: {
+
+                        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']
+
+                    },
+
+                    tooltip: {
+
+                        y: { formatter: val => `${val} requests` }
+
+                    },
+
+                    colors: ['#328af1']
+
+                };
+
+                new ApexCharts(document.querySelector("#lineGraph"), lineOptions).render();
+
+            });
+        </script>*@
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Data from backend
+            const monthlyData = @Html.Raw(JsonConvert.SerializeObject(monthly.Select(x => x.TotalTickets)));
+            const monthlyLabels = @Html.Raw(JsonConvert.SerializeObject(monthly.Select(x => x.MonthName)));
+
+            const yearlyData = @Html.Raw(JsonConvert.SerializeObject(yearly.Select(x => x.TotalTickets)));
+            const yearlyLabels = @Html.Raw(JsonConvert.SerializeObject(yearly.Select(x => x.YearNum)));
+
+            // Bar Chart (Monthly)
+            const barOptions = {
+                series: [{
+                    name: "Tickets",
+                    data: yearlyData
+                }],
+                chart: {
+                    type: "bar",
+                    height: 350,
+                    toolbar: {
+                        show: true,
+                        tools: { download: true },
+                        export: {
+                            csv: { filename: "monthly_tickets" },
+                            svg: { filename: "monthly_tickets" },
+                            png: { filename: "monthly_tickets" }
+                        }
+                    }
+                },
+                plotOptions: {
+                    bar: {
+                        borderRadius: 4,
+                        columnWidth: '50%'
+                    }
+                },
+                dataLabels: {
+                    enabled: true,
+                    style: { fontSize: '14px', colors: ['#fff'] }
+                },
+                xaxis: {
+                    categories: yearlyLabels,
+                    labels: { rotate: 0 }
+                },
+                yaxis: {
+                    title: { text: "Number of Tickets" }
+                },
+                tooltip: {
+                    y: { formatter: val => `${val} tickets` }
+                },
+                colors: ['#328af1']
+            };
+            new ApexCharts(document.querySelector("#chart"), barOptions).render();
+
+            // Line Chart ()
+            const lineOptions = {
+                series: [{
+                    name: "Support Requests",
+                    data: monthlyData
+                }],
+                chart: {
+                    type: "line",
+                    height: 350,
+                    zoom: { enabled: false },
+                    toolbar: { show: true }
+                },
+                stroke: { curve: "smooth", width: 3 },
+                xaxis: {
+                    categories: monthlyLabels
+                },
+                tooltip: {
+                    y: { formatter: val => `${val} requests` }
+                },
+                colors: ['#328af1']
+            };
+            new ApexCharts(document.querySelector("#lineGraph"), lineOptions).render();
+        });
+    </script>
+
+
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,469 @@
+﻿
+@{
+    ViewBag.Title = "ticket";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style>
+        #tblEmailLog_length {
+            margin-top: 15px;
+        }
+
+        #tblEmailLog_filter {
+            margin-top: 15px;
+        }
+
+        #userActionSearch {
+            width: 100%;
+            height: 46%;
+            border-radius: 5px;
+            border-color: #cccccc;
+            padding-left: 0%;
+        }
+
+        .dataTables_wrapper .dataTables_length select {
+            border: 1px solid #aaa;
+            border-radius: 3px;
+            padding: .375rem 1.75rem .375rem .75rem !important;
+            background-color: transparent;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0px !important;
+            margin-left: -1px !important;
+        }
+
+        #clientNameSearch {
+            height: 52%;
+        }
+
+        #dealActionFilter {
+            height: 52%;
+        }
+
+        .loadercs {
+            width: 280px;
+            line-height: 24px;
+            position: fixed;
+            z-index: 10;
+            padding-bottom: 18px;
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-top: 30px;
+            border-radius: 5px;
+            left: 50%;
+            top: 50%;
+            margin: -80px 0 0 -130px;
+            text-align: center;
+        }
+
+            .loadercs img {
+                margin: 0 auto;
+                width: 90%;
+            }
+    </style>
+    @*<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">*@
+    <!-- Add this line to include Font Awesome from the CDN -->
+
+
+</head>
+
+<body>
+    <div id="dloading" class="loadercs" style="display:none">
+        <img style="margin:0 auto;" src="~/Includes/img/loading.gif" />
+        <div class="Commonoverlay"></div>
+    </div>
+    <div class="row" style="margin-top:1%;margin-left:1%;width:100%">
+        <div class="col-md-2">
+            <label for="fromDate">From Date:</label>
+            <input type="date" id="fromDate" class="form-control">
+        </div>
+        <div class="col-md-2">
+            <label for="toDate">To Date:</label>
+            <input type="date" id="toDate" class="form-control">
+        </div>
+        <div class="col-md-1">
+            <label for="dealIdSearch">Ticket Id</label>
+            <input type="text" id="dealIdSearch" class="form-control">
+        </div>
+        <div class="col-md-2">
+            <label for="projectname" class="form-label">
+                Project Name
+            </label>
+            <select class="form-control" id="projectname">
+                <option value="">Project Name</option>
+                @foreach (var item in ViewBag.projectlist)
+                {
+                    <option value="@item.id">@item.project_name</option>
+                }
+            </select>
+
+        </div>
+        <div class="col-md-2">
+            <label for="Designer" class="form-label">
+                Designer Name
+            </label>
+            <select class="form-control" id="profile">
+                <option value="">Profile</option>
+                @foreach (var item in ViewBag.profilelist)
+                {
+                    @*<option value="@item.role">@item.Designer_name</option>*@
+                    <option value="@item.Designer_name">@item.Designer_name</option>
+
+                }
+            </select>
+
+        </div>
+        @*<div class="col-md-2">
+                <label for="clientName" class="form-label">
+                    Client Name
+                </label>
+                @Html.DropDownList("clientList", ViewBag.clList as SelectList, "select", new { @class = "form-control", id = "clientNameSearch" })
+
+            </div>*@
+        <div class="col-md-2">
+            <label for="dealAction" class="form-label">
+                Deal Action
+            </label>
+            <select class="form-control" id="dealActionFilter">
+                <option value="">Deal Action</option>
+                @foreach (var item in ViewBag.status)
+                {
+                    <option value="@item.Id">@item.TicketStatus</option>
+                }
+            </select>
+
+
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-success" onclick="exportfn()" style="margin-top:33%;"><i class="bi bi-file-earmark-excel"></i></button>
+        </div>
+        <div class="col-md-9"></div>
+        <div class="col-md-1">
+            <button class="btn btn-primary" id="btnSearch">Search</button>
+        </div>
+        <div class="col-md-2">
+            <div class="dropdown">
+                <button style="margin-top:1%;margin-left:1%;" class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Select Columns
+                </button>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                    <!-- Checkbox for each column -->
+                    @*<div class="form-check">
+                            <input class="form-check-input column-checkbox" type="checkbox" data-column="0" checked>
+                            <label class="form-check-label">Deal Id</label>
+                        </div>*@
+                    @*<div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="1" checked>
+                        <label class="form-check-label">Request Date</label>
+                    </div>*@
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="2" checked>
+                        <label class="form-check-label">Requester Name</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="3" checked>
+                        <label class="form-check-label">ticket status</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="4" checked>
+                        <label class="form-check-label">Division</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="8" checked>
+                        <label class="form-check-label">Project Name</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="5" checked>
+                        <label class="form-check-label">Job Category</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="6" checked>
+                        <label class="form-check-label">Designer name</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="7" checked>
+                        <label class="form-check-label">Quantity</label>
+                    </div>
+
+
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="9" checked>
+                        <label class="form-check-label">Designer name</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="10" checked>
+                        <label class="form-check-label">Request Time</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="11" checked>
+                        <label class="form-check-label">sub category</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="12" checked>
+                        <label class="form-check-label">level 1</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="13" checked>
+                        <label class="form-check-label">Level 2</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="14" checked>
+                        <label class="form-check-label">Level 3</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input column-checkbox" type="checkbox" data-column="15" checked>
+                        <label class="form-check-label">Request Date</label>
+                    </div>
+
+                    <!-- Add similar lines for other columns -->
+                    <!-- Select All checkbox -->
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="chkSelectAll" checked>
+                        <label class="form-check-label">Select All</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="col-md-12" style="margin-top:18px">
+        <div class="table-responsive">
+            <table class="table" style="font-size:80%;" id="tblDeals" cellspacing="0">
+
+                <thead>
+                    <tr>
+
+                        <th scope="col">Ticket Id</th>
+                        <th>Request Date</th>
+                        <th scope="col">Requester Name</th>
+                        <th>ticket status</th>
+                        <th scope="col">Division</th>
+                        <th scope="col">Project Name</th>
+                        <th scope="col">Designer name</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Job start Date</th>
+                        <th scope="col">Job End date</th>
+                        <th scope="col">Job Category</th>
+                        <th scope="col">sub category</th>
+                        <th scope="col">Level 1</th>
+                        <th scope="col">Level 2</th>
+                        <th scope="col">Level 3</th>
+                        <!--<th scope="col">Priority</th>-->
+                        <!--<th>Ticket Channels</th>
+                        <th scope="col">Contact</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Ticket Added Date</th>
+
+
+
+                        <th scope="col">Created By</th>
+                        <th scope="col">Description</th>-->
+                        @* <th scope="col">Vertical</th>*@
+
+                        <!--<th scope="col">Remark</th>
+
+                        <th scope="col">Delivery Date</th>
+
+                        <th scope="col">Approved By</th>
+                        <th scope="col">Last Updated Date</th>-->
+
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+</html>
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.25/css/jquery.dataTables.min.css" />
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.10.25/js/jquery.dataTables.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.3/xlsx.full.min.js"></script>
+
+
+<script>
+    debugger;
+    $(document).ready(function () {
+        debugger;
+        var fromDateInput = $('#fromDate');
+        var toDateInput = $('#toDate');
+        var dealIdSearchInput = $('#dealIdSearch');
+        var projectname = $('#projectname');
+        var profile = $('#profile');
+        console.log(profile,"oneeee")
+        var dealActionSearchInput = $('#dealActionFilter');
+        var searchButton = $('#btnSearch');
+
+        var table = $('#tblDeals').DataTable({
+            serverSide: true,
+
+            ajax: {
+                url: '/Report/GetDeals',
+                type: 'POST',
+                data: function (data) {
+                    // Include search, filter, and sorting parameters
+                    data.searchText = data.search.value;
+                    data.sortColumn = data.columns[data.order[0].column].data;
+                    data.sortDirection = data.order[0].dir;
+                    data.start = data.start;
+                    data.length = data.length;
+                    data.companyId = @ViewBag.companyId;
+                    data.companyuserid =@ViewBag.userid;
+                    data.fromDate = fromDateInput.val();
+                    data.toDate = toDateInput.val();
+                    data.dealIdSearch = dealIdSearchInput.val();
+                    data.Projectname = projectname.val();
+                    data.Profiles = profile.val();
+                    console.log(data.Profiles, "Twooooooo")
+
+                    data.dealActionFilter = dealActionSearchInput.val();
+
+                },
+
+            },
+            language: {
+                emptyTable: "No record found.",
+                processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw" style="color:#2a2b2b;"></i><span class="sr-only">Loading...</span> '
+                /*                processing: '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span><span class="sr-only">Loading...</span>'*/
+            },
+            aoColumnDefs: [
+                { bSortable: true, aTargets: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,12,13 ] },
+                { bSearchable: false, aTargets: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,12,13] }/*,16,17,18,19,20,21*/
+            ],
+            columns: [
+                { data: 'Requestid' },
+                { data:'requestdate2'},
+                { data: 'RequesterName' },
+                { data: 'TicketStatus' },
+                { data: 'Division' },
+                { data: 'project_name' },
+                { data: 'Designer_name' },
+                { data: 'Quantity' },
+                { data: 'job_start_date' },
+                { data: 'job_end_date' },
+                { data: 'CategoryName' },
+                { data:'SubCategoryName'},
+                { data:'level1'},
+                { data: 'level2' },
+                { data: 'level3' },
+               /*
+                { data:'TicketChannels'},
+                { data: 'contact' },
+                { data: 'Subject' },
+                { data: 'DealAddedDate' },
+
+
+
+                { data: 'CreatedBy' },
+                { data: 'Description' },
+                { data: 'projectName' },
+                *//* { data: 'Vertical' },*//*
+
+                { data: 'Remark' },
+
+
+                { data: 'DeliveryDate' },
+
+
+                { data: 'ApprovedBy' },
+                { data: 'LastUpdatedDate' },*/
+
+
+            ],
+            paging: true,
+            
+            pageLength: 10,
+            searching: true, // Enable searching
+            // dom: '<"top"lf>rt<"bottom"ip>'
+
+            dom: '<"top row"<"col-6"l><"col-6"f>>rt<"bottom"ip>',
+            buttons: [
+                {
+                    extend: 'colvis',
+                    text: 'Select Columns',
+                    className: 'btn btn-primary',
+                    columns: ':gt(0)' // Exclude the first column (index 0) if needed
+                }
+            ]
+        });
+
+        searchButton.click(function () {
+            debugger;
+            $("#dloading").show();
+            table.draw();
+            $("#dloading").hide();
+        });
+
+
+
+
+
+
+        $(document).on('change', '.column-checkbox', function () {
+            var column = table.column($(this).attr('data-column'));
+            column.visible($(this).prop('checked'));
+
+            // Check if all checkboxes are checked and update "Select All" checkbox
+            var allCheckboxes = $('.column-checkbox');
+            var allChecked = allCheckboxes.length === allCheckboxes.filter(':checked').length;
+            $('#chkSelectAll').prop('checked', allChecked);
+        });
+
+        // Event listener for "Select All" checkbox
+        $('#chkSelectAll').on('change', function () {
+            var isChecked = $(this).prop('checked');
+            $('.column-checkbox').prop('checked', isChecked).trigger('change');
+        });
+
+    });
+</script>
+<script>
+    function exportfn() {
+        var tableData = [];
+        var columns = [];
+
+        // Get column names from the table header
+        $('#tblDeals thead th').each(function () {
+            columns.push($(this).text());
+        });
+
+        // Iterate through each row in the table body
+        $('#tblDeals tbody tr').each(function () {
+            var rowData = [];
+
+            // Iterate through each column in the row
+            $(this).find('td').each(function () {
+                rowData.push($(this).text());
+            });
+
+            tableData.push(rowData);
+        });
+
+        // Create Excel workbook and sheet
+        var wb = XLSX.utils.book_new();
+        var ws = XLSX.utils.aoa_to_sheet([columns].concat(tableData));
+
+        // Append sheet to the workbook
+        XLSX.utils.book_append_sheet(wb, ws, 'DealsData');
+
+        // Save the workbook as an Excel file
+        XLSX.writeFile(wb, 'TicketData.xlsx');
+    }
+</script>
+
+
+
+

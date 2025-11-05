@@ -1,0 +1,253 @@
+﻿@using DesignTicketing_system.CustomHelper;
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@ViewBag.Title</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="~/Includes/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/Includes/css/style.css" rel="stylesheet" />
+    <link href="~/Includes/css/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="~/Includes/css/toastr.css" rel="stylesheet" />
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link href="~/Includes/css/datatables.min.css" rel="stylesheet" />
+    <link href="~/Includes/css/editor.css" rel="stylesheet" />
+    <link href="~/Includes/css/select2.min.css" rel="stylesheet" />
+    <link href="~/Includes/css/bootstrap-multiselect.css" rel="stylesheet" />
+    <link rel="stylesheet" media="all" type="text/css" href="https://code.jquery.com/ui/1.11.0/themes/smoothness/jquery-ui.css" />
+    <link href="~/Includes/css/jquery-ui-timepicker-addon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="~/Includes/CustomFormRender.js?v=1"></script>
+
+
+    <style>
+        .container-fluid {
+            min-height: 600px
+        }
+
+        .has-error {
+            color: #c30808;
+            font-weight: 500;
+            display: inline;
+        }
+
+        .no-data-found {
+            text-align: center;
+            font-weight: bold;
+            padding: 20px;
+        }
+
+
+        .btn .spinner {
+            position: absolute;
+            width: 26px;
+            height: 26px;
+            margin-top: -2px;
+            opacity: 0;
+            background-image: url("/Includes/img/btn-spinner.gif")
+        }
+
+
+        .btn[data-loading] {
+            padding-right: 56px;
+        }
+
+            .btn[data-loading] .spinner {
+                opacity: 1;
+                margin-left: 10px
+            }
+
+        .select2-container--default .select2-selection--multiple {
+            border: 1px solid #ced4da !important;
+            transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+
+            .select2-container--default .select2-selection--multiple .select2-search__field {
+                margin-bottom: 3.5px !important
+            }
+
+        .select2-container--default .select2-selection--single {
+            min-height: 38px !important;
+            border: 1px solid #ced4da !important;
+            transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+
+        .tab-content th.chk, .tab-content td.chk, .tab-content th.action, .tab-content td.action {
+            display: none
+        }
+
+        .toast-success {
+            background-color: #007bff !important;
+            box-shadow: 0 0 12px #000 !important;
+            opacity: 1 !important
+        }
+
+        .disabled {
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .table-search {
+            float: right;
+            border: 1px solid #ced4da;
+            height: 36px !important;
+            width: 200px;
+            font-size: 14px;
+            padding-left: 10px;
+        }
+
+        .top-action-buttons {
+            height: 70px !important;
+            margin-bottom: 20px;
+        }
+
+        .sidenav .closebtn {
+            font-size: 14px
+        }
+
+        .custom-select {
+            font-size: 13px !important
+        }
+
+        #loadingDiv {
+            display: none;
+            position: fixed;
+            top: 0px;
+            right: 0px;
+            width: 100%;
+            height: 100%;
+            background-color: #66666626;
+            background-image: url(/Includes/img/ajax-loader.gif);
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 10000000;
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingDiv"> </div>
+    <!--Header start-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark bghead">
+        @*  <a class="navbar-brand" href="/Ticket"><img src=@UserManager.User.companyurl  width="70"></a>*@
+
+
+
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mr-auto">
+
+                @*  @if (UserManager.User.RoleID == 0 || UserManager.User.RoleRightDetails.FirstOrDefault(x => x.PageID == 4).FullAccess == true)
+                {*@
+                <li class="nav-item"> <a class="nav-link" href="/Ticket">Ticket</a> </li>
+
+
+                @*@if (UserManager.User.RoleID == 0 || UserManager.User.RoleRightDetails.FirstOrDefault(x => x.PageID == 2).FullAccess == true)
+                {
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="/Reports" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            Reports
+                        </a>
+                        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <a class="dropdown-item" href="@Url.Action("Deals", "Report")">Ticket Report</a>
+
+                        </div>
+                    </li>
+                }*@
+            </ul>
+
+            <div id="myOverlay" class="overlay">
+                <span class="closebtn" onclick="closeSearch()" title="Close Overlay">×</span>
+                <div class="overlay-content">
+                    <form action="#">
+                        <input type="text" placeholder="Search.." name="search">
+                        <button type="submit"><i class="fa fa-search"></i></button>
+                    </form>
+                </div>
+            </div>
+            <!--<a class="navbar-brand" href="/Ticket" style=" position: absolute; right: 50%;"><img src="" width="70"></a>-->
+            @*<a class="navbar-brand" href="/Ticket" style=" position: absolute; right: 50%;"><img src="~/Includes/assets/images/abc.png" width="70"></a>*@
+            <!--<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="btn-group">-->
+            @*<button type="button" class="btn btn-info dropdown-toggle pt-1 pb-1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <img src="@(!string.IsNullOrEmpty(UserManager.User.PhotoURL) ? UserManager.User.PhotoURL : "/Includes/img/IT_support_logo.png")" width="26" height="26" style="border: 1px #fff solid;"> @UserManager.User.UserName </button>*@
+            <!--<button type="button" class="btn btn-info dropdown-toggle pt-1 pb-1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">  </button>
+        <div class="dropdown-menu dropdown-menu-right">
+            <!--<button class="dropdown-item" type="button" onclick="window.location.href = '/settings/profile';"><i class="fa fa-user mr-3"></i> View Profile</button>-->
+            -->
+            <!--@*<button class="dropdown-item" type="button" onclick="window.location.href = '/settings/contact-us';"><i class="fa fa-envelope mr-3"></i> Contact Us</button>*@
+
+        <!--<button class="dropdown-item" type="button" onclick="window.location.href = '/settings';"><i class="fa fa-cogs mr-3"></i> Setting</button>
+
+        <button class="dropdown-item" type="button" onclick="window.location.href = '/settings/change-password';"><i class="fa fa-unlock-alt mr-3"></i> Change Password</button>-->
+            @*<button class="dropdown-item" type="button" onclick="window.location.href = '/settings/email-configuaration/@UserManager.User.UserID/edit';"><i class="fa fa-map mr-3"></i> My Email Settings</button>*@
+            @*<button class="dropdown-item" type="button" onclick="window.location.href = '/Home/Logout';"><i class="fa fa-sign-out mr-3"></i> Logout</button>
+        </div>
+        </div>*@
+        </div>
+    </nav>
+    <!--Header end-->
+    <div class="container-fluid">
+        <div class="row">
+            @RenderBody()
+        </div>
+    </div>
+    <footer class="footer">Cylsys CRM @@Copyright 2020</footer>
+
+    <script src="~/Includes/js/js.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+    <script src="~/Includes/js/bootstrap.min.js"></script>
+    <script src="~/Includes/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/Includes/js/toastr.min.js"></script>
+    <script src="~/Includes/Validation.js"></script>
+    <script src="~/Includes/js/datatables.min.js"></script>
+    <script src="~/Includes/js/editor.js"></script>
+    <script src="~/Includes/js/select2.min.js"></script>
+    <script src="~/Includes/js/bootstrap-multiselect.js"></script>
+    <script src="~/Includes/js/jquery-ui-timepicker-addon.js"></script>
+    <script src="~/Includes/js/jquery-ui-sliderAccess.js"></script>
+    <script src="~/Includes/html2pdf.bundle.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            toastr.options = {
+                "closeButton": true,
+                "debug": false,
+                "newestOnTop": false,
+                "progressBar": false,
+                "positionClass": "toast-top-right",
+                "preventDuplicates": false,
+                "onclick": null,
+                "showDuration": "300",
+                "hideDuration": "2000",
+                "timeOut": "2000",
+                "extendedTimeOut": "2000",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut"
+            }
+
+            var MenuName = '@ViewBag.MainMenu';
+            if (MenuName != "")
+            {
+                $("#navbarSupportedContent ul li:contains(" + MenuName + ")").addClass("active acthead");
+            }
+
+            $(document).ajaxStart(function () {
+                $("#loadingDiv").show();
+            });
+            $(document).ajaxStop(function () {
+                $("#loadingDiv").hide();
+            });
+
+
+        })
+    </script>
+</body>
+
+</html>

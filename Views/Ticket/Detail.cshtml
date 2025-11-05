@@ -1,0 +1,891 @@
+﻿@model DesignTicketing_system.Models.ticket.TicketlDataModel
+@{
+    ViewBag.Title = "Deal Info";
+    ViewBag.MainMenu = "Deals";
+}
+
+@{
+
+    //var userRole = DesignTicketing_system.CustomHelper.UserManager.User.RoleID;
+    var userRole = ViewBag.userRole;
+
+
+}
+
+<div class="col-md-12 p-0">
+    <ul class="nav">
+        <li class="nav-item"> <a class="nav-link" href="/Ticket">Statistics</a> </li>
+        <li class="nav-item"> <a class="nav-link text-dark" href="javascript:void(0);"><strong>Ticket</strong></a> </li>
+
+    </ul>
+    <hr class="m-0">
+</div>
+<article class="col-md-12">
+    <div class="row pt-2 bg-light"> </div>
+    <div class="row">
+        @*<div class="col-md-3 shadow p-0">
+                <hr class="mb-0 mt-0 border-top-0">
+                <div class="list-group list-group-flush" id="deal-sidebar-info">
+
+
+                </div
+
+            </div>*@
+        <div class="col-md-12 mt-3">
+            <ul class="nav nav-pills mb-3" id="deals-tab" role="tablist">
+                @if (userRole == 1027)
+            {
+
+                <li class="nav-item @(@ViewBag.deal_id > 0 ? "" :"disabled")" role="presentation" data-tab="activities"> <a href="javascript:void(0);" class="nav-link" data-target="/Ticket/_SearchActivities">Activities</a> </li>
+            }
+                <li class="nav-item" role="presentation" data-tab="info"> <a href="javascript:void(0);" class="nav-link active" data-target="/Ticket/_SearchInfo">Info</a> </li>
+                <li class="nav-item @(@ViewBag.Requestid > 0 ? "" :"disabled")" role="presentation" data-tab="attachments"> <a href="javascript:void(0);" class="nav-link" data-target="/Attachments/_SearchAttachments?PageID=4">Attachments</a> </li>
+                <li class="nav-item @(@ViewBag.Requestid > 0 ? "" :"disabled")" role="presentation" data-tab="note"> <a href="javascript:void(0);" class="nav-link" data-target="/Notes/_SearchNotes?PageID=4">Comments module</a> </li>
+
+
+
+                <li class="nav-item  @(@ViewBag.Requestid > 0 ? "" :"disabled")" role="presentation" data-tab="meeting"> <a href="javascript:void(0);" class="nav-link" data-target="/Meeting/AddMeeting">Meetings</a> </li>
+                <li class="nav-item  @(@ViewBag.Requestid > 0 ? "" :"disabled")" role="presentation" data-tab="getmeeting"> <a href="javascript:void(0);" class="nav-link" data-target="/Meeting/GetMeeting">Meetings history</a> </li>
+
+
+
+                @*<a href="javascript:void(0);" class="nav-link" data-target="/Meeting/AddMeeting?projectId=@ViewBag.Requestid">Meetings</a>*@
+
+
+
+
+
+                @* <li class="nav-item @(@ViewBag.deal_id > 0 ? "" :"disabled")" role="presentation" data-tab="sendemail"> <a href="javascript:void(0);" class="nav-link" data-target="/ComposeEmail/_SearchComposeEmail">Mail</a> </li>*@
+
+                @*<li class="nav-item @(@ViewBag.Requestid > 0 ? "" :"disabled")" role="presentation" data-tab="Reply"> <a href="javascript:void(0);" class="nav-link" data-target="/Reply/_SeachReply?PageID=4">Reply</a> </li>*@
+            </ul>
+            <hr>
+
+            <div class="tab-content" id="deal-tabContent">
+
+            </div>
+        </div>
+    </div>
+
+</article>
+<input type="hidden" value="@ViewBag.Requestid" id="hdnDealID" class="hdnRelevantID" />
+
+
+<script>
+
+    var dealID = @ViewBag.Requestid;
+
+    var activeTab = window.location.hash.substring(1);
+    if (activeTab == "" || dealID==0)
+    {
+        activeTab="info";
+        window.location.hash = '#'+activeTab;
+    }
+    var activeView = $("#deals-tab li[data-tab='"+activeTab+"']").find("a.nav-link").data("target");
+    LoadDealViews(activeView);
+    LoadDealSideBarViews();
+    function LoadDealViews(targetView)
+    {
+        $("#deals-tab a").removeClass("active");
+        $("#deals-tab a[data-target='" + targetView + "']").addClass("active");
+        $("#loader").show();
+
+
+        $.ajax({
+            url: targetView,
+            type: "post",
+            data: { "Requestid": dealID},
+            dataType: "html",
+            success: function (result) {
+                $("#deal-tabContent").html(result);
+                $('#deal-tabContent table').DataTable();
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+                $("#loader").hide();
+            }
+
+        });
+    }
+
+    function LoadDealSideBarViews()
+    {
+        $.ajax({
+            url: "/Ticket/_SearchSideBarInfo",
+            type: "post",
+            data: { "Requestid": dealID},
+            dataType: "html",
+            success: function (result) {
+                $("#deal-sidebar-info").html(result);
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+            }
+
+        });
+    }
+
+
+
+
+    function getDealForm() {
+        //$.ajax({
+        //    url: "/Ticket/GetDealForm",
+        //    type: "post",
+        //    dataType: "json",
+        //    contentType: false,
+        //    processData: false,
+        //    success: function (result) {
+
+        //        renderFormFields(result,$("#dealForm .form-row"));
+
+                if (dealID > 0) {
+                    getDealData()
+                }
+            }
+    //        error: function (xhr) {
+    //            if (xhr.status === 401) {
+    //                window.location.reload();
+    //                return;
+    //            }
+    //            toastr["error"]("Something went wrong. Please try after some time.");
+    //        }
+    //    });
+
+    //}
+
+
+    function getDealData() {
+        debugger;
+        $.ajax({
+            url: "/Ticket/GetSingleDealData",
+            type: "post",
+            dataType: "json",
+            data: { "requestid": dealID },
+
+            success: function (result) {
+                debugger;
+                console.log(result);
+
+                if (result != null) {
+                   // const subcategoryContainer = document.getElementById('subcategoryContainer');
+                    subcategoryContainer.style.display = 'block';
+                    $("#ReqName").val(result["RequesterName"]);
+                    $("#reqtime").val(result["RequestTime"]);
+                    $("#divison").val(result["Division"]);
+                    $("#project").val(result["projectid"]);
+                    $("#jobCategory").val(result["JobCategory"]);
+                    $("#subCategory").val(result["subcategory"]);
+                    $("#nocorrection").val(result["NoOfCorrection"]);
+                    $("#quantity").val(result["Quantity"]);
+                    $("#teamdesigner").val(result["Designer_name"]);
+                    $("#teamdesignerEmail").val(result["Designer_Email"]);
+
+                    $("#ReqDate").val(result["requestdate2"]);
+                    $(".Editor-editor").html((result["Description"]));
+
+                   /* if (result["requestdate"]) {
+                        $('#ReqDate').val(formatDate(result["requestdate"], false)); // For input[type="date"]
+                    }*/
+                    if (result["correctiondate"]) {
+                        $('#correctdate').val(formatDateTime(result["correctiondate"], false)); // For input[type="date"]
+                    }
+                   // console.log(formatDate(result["correctiondate"], false))
+                    if (result["job_end_date"]) {
+                        $('#jobEndDate').val(formatDateTime(result["job_end_date"], false));
+                    }
+                    if (result["job_start_date"]) {
+                        $('#jobStartDate').val(formatDateTime(result["job_start_date"], false));
+                    }
+                    if (result["deadline_date"]) {
+                        $('#jobdead').val(formatDateTime(result["deadline_date"])); // Format for datetime-local input
+                    }
+                    if (result["correctiondate"]) {
+                        $('#correctdate').val(formatDateTime(result["correctiondate"])); // Format for datetime-local input
+                    }
+
+
+                   // $('#jobdead').val(result["sharedemail"]);
+                    $('#status').val(result["status"]);
+                    category(result["JobCategory"], result["subcategory"]);
+
+                   // $('#status').prop('checked', result["isshared"]);
+                    /*var clientData = JSON.parse(result["DealData"]);
+                    setFormData(clientData);*/
+                   /* if (result["isshared"]) {
+                        $('#sharedemaildiv').show();
+                    } else {
+                        $('#sharedemaildiv').hide();
+                    }*/
+
+
+
+
+                }
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+                toastr["error"]("Something went wrong. Please try after some time.");
+            }
+        });
+
+    }
+      function category (category,selected_categ) {
+        debugger;
+        const requestID = @ViewBag.Requestid; // Server-side value
+    const jobCategory = document.getElementById('jobCategory').value;
+    const subcategoryContainer = document.getElementById('subcategoryContainer');
+
+    if (requestID > 0) {
+        // Show the subcategory container
+        subcategoryContainer.style.display = 'block';
+        // Load subcategories for the selected jobCategory
+        loadSubCategories(category, selected_categ);
+    }
+    }
+
+
+
+
+    // Helper function to format dates (for input[type="date"])
+    function formatDate(dateString, displayOnly = false) {
+        debugger;
+        var timestampMatch = dateString.match(/\/Date\((\d+)\)\//);
+
+        if (timestampMatch && timestampMatch[1]) {
+            var date = new Date(parseInt(timestampMatch[1]));
+            if (displayOnly) {
+                return (date.getDate()).toString().padStart(2, '0') + '-' +
+                    ((date.getMonth() + 1)).toString().padStart(2, '0') + '-' +
+                    date.getFullYear();
+            } else {
+                return date.toISOString().split('T')[0]; // "yyyy-MM-dd"
+            }
+        }
+        return dateString;z
+    }
+
+    // Helper function to format datetime-local input (yyyy-MM-ddTHH:mm)
+    function formatDateTime(dateString) {
+        debugger;
+        var timestampMatch = dateString.match(/\/Date\((\d+)\)\//);
+
+        if (timestampMatch && timestampMatch[1]) {
+            var date = new Date(parseInt(timestampMatch[1]));
+
+            // Format the date as yyyy-MM-ddTHH:mm
+            var year = date.getFullYear();
+            var month = (date.getMonth() + 1).toString().padStart(2, '0');
+            var day = date.getDate().toString().padStart(2, '0');
+            var hours = date.getHours().toString().padStart(2, '0');
+            var minutes = date.getMinutes().toString().padStart(2, '0');
+
+            return `${year}-${month}-${day}T${hours}:${minutes}`;
+        }
+
+        return dateString; // Return the date string as-is if it's not in expected format
+    }
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.3/dist/purify.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $("#deals-tab a.nav-link").click(function () {
+            var tab = $(this).parent().data("tab");
+            window.location.hash = '#' + tab;
+
+            var targetView = $(this).data("target");
+            LoadDealViews(targetView);
+
+        })
+
+
+
+
+        $('body').on('click', '#saveDeal,#saveDealNew,#updateDeal', function () {
+            debugger;
+
+
+            var userRole = @ViewBag.userRole;
+            if (userRole == 1024) {
+
+            updateDesignerEmail();  // desiner mail set ho esliye
+            }
+            $(this).css("pointer-events", "none");
+            var btn = $(this);
+            var buttonValue = $(this).data("val");
+            $(".has-error").html('');
+            var retStatus = true;
+            var deal_id = $("#hdnDealID").val();
+            var ReqName = $("#ReqName").val();
+            var reqtime = $("#reqtime").val();
+            var divison = $("#divison").val();
+            var project = $("#project").val();
+            //var status = $("#status").val();
+            var jobCategory = $("#jobCategory").val();
+            var subcategory = $("#subcategory").val();
+            var Quantity = $("#quantity").val();
+            var nocorrection = $('#nocorrection').val() || "";
+            //var comments = encodeURIComponent($("#txtEditor").parent().find(".Editor-container .Editor-editor").html().trim());
+            var comments = $("#txtEditor").parent().find(".Editor-editor").html();
+
+            var sanitizedComments = DOMPurify.sanitize(comments); // Clean up any unsafe HTML
+            var ReqDate = $('#ReqDate').val() || "";
+            var jobEndDate = $('#jobEndDate').val() || "";
+            var jobStartDate = $('#jobStartDate').val() || "";
+            var jobdead = $('#jobdead').val() || "";
+            var teamdesigner = $('#teamdesigner').val() || "";
+            var teamdesignerEmail = $('#teamdesignerEmail').val() || "";
+
+            var status = $('#status').val() || "";
+            var correctiondate = $('#correctdate').val() || "";
+            /* if (client_name == "") {
+                 $("#client_name").parent().find('.has-error').html("Required*");
+                 retStatus = false;
+             }
+             if (client_poc_name == "") {
+                 $("#client_poc_name").parent().find('.has-error').html("Required*");
+                 retStatus = false;
+             }*/
+            if (new Date(jobStartDate) > new Date(jobEndDate)) {
+                //$("#jobEndDate").parent().find('.has-error').html("End Date cannot be before Start Date.");
+                alert("End Date cannot be before Start Date.");
+                retStatus = false;
+            }
+
+            // Validate End Date and Deadline Date
+            if (new Date(jobEndDate) > new Date(jobdead)) {
+                alert("Deadline cannot be before End Date.");
+                retStatus = false;
+            }
+
+            if (divison == "") {
+                $("#divison").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+            if (project == "") {
+                $("#project").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+
+            if (jobCategory == "") {
+                $("#jobCategory").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+            if (Quantity == "") {
+                $("#quantity").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+            if (subcategory == "") {
+                $("#subcategory").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+            
+            
+            // Abhay // 16-06-2025
+            if (userRole == 1024)
+            { 
+                if (teamdesigner == "") {
+                    //$("#teamdesigner").parent().find('.has-error').html("Required*");
+                    alert("Please enter the designer name.");
+
+                    retStatus = false;
+                }
+                if (jobEndDate == "") {
+                    //$("#jobEndDate").parent().find('.has-error').html("Required*");
+                    alert("Please enter the job end date.");
+
+                    retStatus = false;
+                }
+                if (jobStartDate == "") {
+                    //$("#jobStartDate").parent().find('.has-error').html("Required*");
+                    alert("Please enter the job start date.");
+
+                    retStatus = false;
+                }
+                if (jobdead == "") {
+                    //$("#jobdead").parent().find('.has-error').html("Required*");
+                    alert("Please enter the job deadline date.");
+
+                    retStatus = false;
+                }
+
+            }
+
+
+            var formData = new FormData();
+
+            if (retStatus == true) {
+
+                $(btn).attr("data-loading", "");
+
+                //var dealData = JSON.stringify(data);
+
+                formData.append('Requestid', deal_id);
+                /* formData.append('ClientID', client_name);
+                 formData.append('ClientPOCID', client_poc_name);*/
+                /*formData.append('DealName', deal_name);*/
+                formData.append('RequesterName', ReqName);
+                formData.append('RequestTime', reqtime);
+                formData.append('Division', divison);
+                formData.append('projectid', project);
+                formData.append('JobCategory', jobCategory);
+                formData.append('subcategory', subcategory);
+                formData.append('Quantity', Quantity);
+                formData.append('NoOfCorrection', nocorrection);
+                formData.append('Description', sanitizedComments);
+                formData.append('requestdate', ReqDate)
+                formData.append('status', status)
+                formData.append('Designer_name', teamdesigner)
+                formData.append('Designer_Email', teamdesignerEmail)
+                formData.append('job_start_date', jobStartDate)
+                formData.append('job_end_date', jobEndDate)
+                formData.append('deadline_date', jobdead)
+                formData.append('correctiondate', correctiondate)
+
+                var url = "/Ticket/UpdateDealData";
+
+                if (deal_id == 0) {
+                    url = "/Ticket/AddDealData";
+                }
+                $(this).css("pointer-events", "unset");
+                $.ajax({
+                    url: url,
+                    type: "post",
+                    data: formData,
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    success: function (result) {
+                        if (result["Status"] == true) {
+                            toastr["success"](result["Message"]);
+                            if (buttonValue == 1) {
+
+                            }
+                            else if (buttonValue == 2) {
+
+                            }
+                            else {
+                                LoadDealSideBarViews();
+                            }
+                            window.location.href = "/Ticket";
+                        }
+                        else {
+                            toastr["error"](result["Message"]);
+                        }
+                        $(btn).removeAttr("data-loading");
+
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 401) {
+                            window.location.reload();
+                            return;
+                        }
+                        $(btn).removeAttr("data-loading");
+                        toastr["error"]("Something went wrong. Please try after some time.");
+                    }
+                });
+            }
+            else {
+                $(this).css("pointer-events", "unset");
+            }
+
+        });
+
+
+        $("body").on("change", "#client_name", function (e) {
+            var ClientID = $(this).val();
+
+            var data = {
+                "ClientID": ClientID
+            };
+            $.ajax({
+                url: "/Ticket/GetClientPOCList",
+                type: "post",
+                data: JSON.stringify(data),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (result) {
+                    $("#client_poc_name").empty();
+                    if (result.length > 0) {
+                        $("#client_poc_name").append("<option value=''>Client POC</option>")
+                        for (var i = 0; i < result.length > 0; i++) {
+                            $("#client_poc_name").append("<option value='" + result[i]["ClientPOCID"] + "'>" + result[i]["ClientPOCName"] + "</option>");
+                        }
+                    }
+                },
+                error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.reload();
+                        return;
+                    }
+                    toastr["error"]("Something went wrong. Please try after some time.");
+                }
+            });
+        })
+
+
+        $("body").on("change", "#dealAction", function (e) {
+
+            var mailAction = $(this).val();
+
+            var data = {
+                "ActionID": mailAction,
+                "DealID": dealID
+            };
+
+            $.ajax({
+                url: "/Ticket/UpdateDealAction",
+                type: "post",
+                data: data,
+                dataType: "json",
+                success: function (result) {
+                    if (result["Status"] == true) {
+                        toastr["success"](result["Message"]);
+                    }
+                    else {
+                        toastr["error"](result["Message"]);
+                    }
+
+                },
+                error: function (xhr) {
+                    if (xhr.status === 401) {
+                        window.location.reload();
+                        return;
+                    }
+                    toastr["error"]("Something went wrong. Please try after some time.");
+                }
+            });
+        })
+
+
+        $('body').on('change', '#paymentCycle', function () {
+
+            if ($(this).val() == "Recurring") {
+                $("#paymentFrequency").parent(".form-group").show();
+            }
+            else {
+                $("#paymentFrequency").parent(".form-group").hide();
+            }
+        })
+
+
+        $('body').on('click', '#savePayment', function () {
+            $(this).css("pointer-events", "none");
+            var btn = $(this);
+
+            $(".has-error").html('');
+            var retStatus = true;
+            var deal_id = $("#hdnDealID").val();
+            var hdnPaymentID = $("#hdnPaymentID").val();
+            var totalAmount = $("#totalAmount").val();
+            var paymentCycle = $("#paymentCycle").val();
+            var paymentFrequency = $("#paymentFrequency").val().trim();
+            if (totalAmount == "") {
+                $("#totalAmount").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+            if (paymentCycle == "") {
+                $("#paymentCycle").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+
+            if (paymentFrequency == "" && paymentCycle == "Recurring") {
+                $("#paymentFrequency").parent().find('.has-error').html("Required*");
+                retStatus = false;
+            }
+
+            var formData = new FormData();
+
+            if (retStatus == true) {
+
+                $(btn).attr("data-loading", "");
+
+                formData.append('DealID', deal_id);
+                formData.append('ID', hdnPaymentID);
+                formData.append('TotalAmount', totalAmount);
+                formData.append('PaymentCycle', paymentCycle);
+                formData.append('PaymentFrequency', paymentFrequency);
+
+                var url = "/Ticket/UpdateDealPaymentData";
+
+                if (hdnPaymentID == 0) {
+                    url = "/Tickets/AddDealPaymentData";
+                }
+
+                $.ajax({
+                    url: url,
+                    type: "post",
+                    data: formData,
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    success: function (result) {
+                        if (result["Status"] == true) {
+                            toastr["success"](result["Message"]);
+                            $("#hdnPaymentID").val(result["ID"]);
+                            $("#paymentMileStoneDiv").show();
+                        }
+                        else {
+                            toastr["error"](result["Message"]);
+                        }
+                        $(btn).removeAttr("data-loading");
+                        $(btn).css("pointer-events", "unset");
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 401) {
+                            window.location.reload();
+                            return;
+                        }
+                        $(btn).removeAttr("data-loading");
+                        $(btn).css("pointer-events", "unset");
+                        toastr["error"]("Something went wrong. Please try after some time.");
+                    }
+                });
+            }
+            else {
+                $(this).css("pointer-events", "unset");
+            }
+
+        });
+
+        $('body').on('change', '#paymentTerm', function () {
+
+            $(".paymentValue").val('');
+            $(".paymentAmount").val('');
+            $(".paymentBalance").val('');
+
+        });
+
+
+        $('body').on('keyup', '.paymentValue', function () {
+            $(this).parent(".form-group ").find(".has-error").html("");
+            var paymentValue = $(this).val();
+            var paymentTerm = $("#paymentTerm").val();
+            var totalAmount = $("#totalAmount").val();
+
+            if (paymentTerm == "amount") {
+                $(this).parents(".paymentMilestoneContainer").find(".paymentAmount").val(paymentValue);
+            }
+            else {
+
+                $(this).parents(".paymentMilestoneContainer").find(".paymentAmount").val((totalAmount / 100) * paymentValue);
+            }
+
+            calculateBalance();
+
+        });
+
+
+        $('body').on('click', '#addPaymentMilestone', function () {
+
+            $(".paymentMilestoneContainer").eq(0).clone().insertAfter($(".paymentMilestoneContainer").last());
+            $(".paymentMilestoneContainer").last().find(".paymentMilestone").val('');
+            $(".paymentMilestoneContainer").last().find(".paymentValue").val('');
+            $(".paymentMilestoneContainer").last().find(".paymentAmount").val('');
+            $(".paymentMilestoneContainer").last().find(".paymentReceived").val('no');
+            $(".paymentMilestoneContainer").last().find(".paymentReceivedDate").val('');
+            $(".paymentMilestoneContainer").last().find(".paymentBalance").val('');
+        });
+
+
+        $('body').on('click', '.closePaymentMilestone', function () {
+
+
+            if ($(".paymentMilestoneContainer").length > 1) {
+                $(this).parents('.paymentMilestoneContainer').remove();
+            }
+            calculateBalance();
+
+        });
+
+
+        $('body').on('click', '#savePaymentMilestone', function () {
+            $(this).css("pointer-events", "none");
+            var btn = $(this);
+            var retStatus = true;
+            var paymentData = [];
+            var deal_id = $("#hdnDealID").val();
+            var hdnPaymentID = $("#hdnPaymentID").val();
+
+            var paymentTerm = $("#paymentTerm").val();
+
+            $(".paymentMilestoneContainer").each(function () {
+                $(this).find(".has-error").html("");
+                var paymentMilestone = $(this).find(".paymentMilestone").val();
+                var paymentValue = $(this).find(".paymentValue").val();
+                var paymentAmount = $(this).find(".paymentAmount").val();
+                var paymentReceived = $(this).find(".paymentReceived").val();
+                var paymentReceivedDate = $(this).find(".paymentReceivedDate").val();
+                var paymentBalance = $(this).find(".paymentBalance").val();
+
+                if (paymentMilestone == "") {
+                    $(this).find(".paymentMilestone").parent().find('.has-error').html("Required*");
+                    retStatus = false;
+                }
+
+
+                if (paymentValue == "") {
+                    $(this).find(".paymentValue").parent().find('.has-error').html("Required*");
+                    retStatus = false;
+                }
+
+
+                if (paymentAmount == "") {
+                    $(this).find(".paymentAmount").parent().find('.has-error').html("Required*");
+                    retStatus = false;
+                }
+
+
+                if (paymentReceived == "") {
+                    $(this).find(".paymentReceived").parent().find('.has-error').html("Required*");
+                    retStatus = false;
+                }
+
+
+                if (paymentReceivedDate == "" && paymentReceived == "yes") {
+                    $(this).find(".paymentReceivedDate").parent().find('.has-error').html("Required*");
+                    retStatus = false;
+                }
+
+                if (paymentBalance == "") {
+                    $(this).find(".paymentBalance").parent().find('.has-error').html("Required*");
+                    retStatus = false;
+                }
+
+                var data = {
+
+                    'PaymentMilestone': paymentMilestone,
+                    'PaymentValue': paymentValue,
+                    'PaymentAmount': paymentAmount,
+                    'PaymentReceived': paymentReceived,
+                    'PaymentReceivedDate': paymentReceivedDate,
+                    'PaymentBalance': paymentBalance,
+                };
+                paymentData.push(data);
+            })
+
+            if (retStatus == true) {
+                var formData = new FormData();
+
+                $(btn).attr("data-loading", "");
+
+                formData.append('DealID', deal_id);
+                formData.append('ID', hdnPaymentID);
+                formData.append('PaymentTerm', paymentTerm);
+                formData.append('PaymentMilestone', JSON.stringify(paymentData));
+
+                var url = "/Ticket/UpdateDealPaymentMileStoneData";
+
+                if (hdnPaymentID == 0) {
+                    url = "/Ticket/AddDealPaymentMileStoneData";
+                }
+
+                $.ajax({
+                    url: url,
+                    type: "post",
+                    data: formData,
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    success: function (result) {
+                        if (result["Status"] == true) {
+                            toastr["success"](result["Message"]);
+                            $("#hdnPaymentID").val(result["ID"]);
+                        }
+                        else {
+                            toastr["error"](result["Message"]);
+                        }
+                        $(btn).removeAttr("data-loading");
+                        $(btn).css("pointer-events", "unset");
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 401) {
+                            window.location.reload();
+                            return;
+                        }
+                        $(btn).removeAttr("data-loading");
+                        $(btn).css("pointer-events", "unset");
+                        toastr["error"]("Something went wrong. Please try after some time.");
+                    }
+                });
+            }
+            else {
+                $(this).css("pointer-events", "unset");
+            }
+
+
+
+        });
+
+
+        function calculateBalance() {
+            var totalAmount = $("#totalAmount").val();
+            var totalPaymentAmount = 0;
+            $(".paymentMilestoneContainer").each(function () {
+                $(this).find(".has-error").html("");
+
+                var paymentAmount = $(this).find(".paymentAmount").val();
+                totalPaymentAmount = parseFloat(totalPaymentAmount) + parseFloat(paymentAmount);
+
+                if (totalAmount <= totalPaymentAmount) {
+                    $(this).find(".paymentBalance").val(0);
+                }
+                else {
+                    $(this).find(".paymentBalance").val(totalAmount - totalPaymentAmount);
+                }
+
+            })
+        }
+
+    });
+
+    function updateDesignerEmail() {
+        debugger
+        var selectedOption = $('#teamdesigner option:selected');
+        var email = selectedOption.data('email') || "";
+        let designerName = selectedOption.val() || '';
+        $('#teamdesignerEmail').val(email);
+        if (!email && designerName) {
+            console.log('Warning: No email for designer ' + selectedOption.val());
+            alert('Please select a designer with a valid email!');
+        }
+    }
+
+    //$(document).ready(function () {
+    //    updateDesignerEmail();
+
+    //    $('#teamdesigner').on('change', function () {
+    //        updateDesignerEmail();
+    //    });
+    //});
+
+
+    $(document).ready(function () {
+        updateDesignerEmail();
+
+        $('#teamdesigner').on('change', function () {
+            updateDesignerEmail();
+        });
+
+        $('form').on('submit', function () {
+            updateDesignerEmail();
+        });
+    });
+
+    
+
+
+</script>
+
+<script src="~/Includes/AttachmentNotes.js"></script>
+<script src="~/Includes/SendEmailTab.js"></script>

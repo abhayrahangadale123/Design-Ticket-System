@@ -1,0 +1,17 @@
+﻿@foreach (var item in Model)
+{
+    <hr>
+    <div class="row">
+        <div class="col-md-12">
+            <label for="">Created @(!string.IsNullOrEmpty(item.UserName) ? "by "+ item.UserName : "") on @item.CreatedDate </label>
+            <span class="pull-right">
+                @*<a href="@Url.Action("DownloadAttachment", "Attachments", new { AttachmentID = item.AttachementID })" title="Download"><i class="fa fa-download"></i></a>*@
+                <a href="@item.AttachmentPath" target="_blank" title="View" style="margin:10px"><i class="fa fa-download"></i></a>
+                <a href="javascript:void(0);" title="Delete" class="attachmentDelete" data-attachmentID="@item.AttachementID"><i class="fa fa-trash"></i></a>
+            </span>
+            <div class="col-md-12">
+                <p>&bull; <a href="@item.AttachmentPath" target="_blank">@item.AttachmentName</a></p>
+            </div>
+        </div>
+    </div>
+}

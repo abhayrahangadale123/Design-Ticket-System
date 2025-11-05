@@ -1,0 +1,50 @@
+﻿<form>
+    <div class="form-row">
+        <div class="form-group col-md-6">
+            <label for="">Attachment Information</label>
+        </div>
+    </div>
+
+    <div class="form-row">
+      
+        <div class="form-group col-md-6">
+            <div class="custom-file">
+                <input class="custom-file-input" id="customDocument" type="file">
+                <label class="custom-file-label" for="customDocument">Upload Documents</label>
+                <label class="has-error"></label>
+            </div>
+        </div>
+
+        <div class="form-group col-md-12">
+            <a href="javascript:void(0)" class="btn btn-primary" id="SaveDoc">Save and Add <span class="spinner"></span></a>
+        </div>
+    </div>
+    <div id="attachmentDetail">
+
+    </div>
+</form>
+<input type="hidden" value="@ViewBag.PageID" id="hdnPageID" />
+<script>
+    LoadAttachmentDetails();
+    function LoadAttachmentDetails() {
+        var hdnRelevantID = $(".hdnRelevantID").val().trim();
+        var hdnPageID = $("#hdnPageID").val().trim();
+        $.ajax({
+            url: "/Attachments/_SearchAttachmentDetails",
+            type: "post",
+            data: { "PageID": hdnPageID, "ReleventID": hdnRelevantID },
+            dataType: "html",
+            success: function (result) {
+                $("#attachmentDetail").html(result);
+            },
+            error: function (xhr) {
+                if (xhr.status === 401) {
+                    window.location.reload();
+                    return;
+                }
+            }
+
+        });
+    }
+</script>
+
